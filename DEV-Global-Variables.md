@@ -12,8 +12,8 @@ For every variable I would like to have:
 
 Name | File | Key datatype | est. Entries | Content datatype
 ---- | ---- | ------------ | ------------ | ----------------
-mvMagnitudes | main.cpp | CPID as hex string | all researchers | [[StructCPID]]
-mapBlockIndex | main.cpp | uint256 block hash | all blocks | [[CBlockIndex]] ptr
+[mvMagnitudes](#mvmagnitudes) | main.cpp | CPID as hex string | all researchers | [[StructCPID]]
+[mapBlockIndex](#mapblockindex) | main.cpp | uint256 block hash | all blocks | [[CBlockIndex]] ptr
 Content Cell  | Content Cell |Content Cell  | Content Cell | Content Cell
 
 ## mvMagnitudes
