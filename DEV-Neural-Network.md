@@ -12,6 +12,8 @@ Nodes running the NN periodically download exported statistics from boinc server
 
 todo
 
+Example: <https://www.worldcommunitygrid.org/boinc/stats/>
+
 ## Serialization format.
 
 todo
