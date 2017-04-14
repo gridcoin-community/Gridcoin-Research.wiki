@@ -31,6 +31,8 @@ todo
 - Vulnerability to Sybil attack?
 - avoid downloading team.gz
 - reduce load on the servers
+- calculate magnitude from difference in total credit
+  - exported stats RAC might be old
 
 ## Scalability Consideratios
 
@@ -44,7 +46,7 @@ Put an integer d in superblock. All nodes whose d bits of hash of public key mat
 
 Nodes choose their key-pairs by random then hash of public key is (practically) uniform value. Matching first d bits (or last, doesn't matter) selects a random subset from all the nodes. We can apply additional restrictions (minimal weight/magnitude). The average size of this selected subset is n*2^-d (where n is count of online nodes passing restrictions).
 
-If the superblock hash is somehow biased (like in PoW coins begins with zeros), we can use hash as prng like so: Put m0 in superblock and assign m1=hash(m0). Then use m1 as "hash of the superblock" in first paragraph. Include m1 in next superblock.
+If the superblock hash is somehow biased (like in PoW coins, begins with zeros), we can use hash as prng like so: Put m0 in superblock and assign m1=hash(m0). Then use m1 as "hash of the superblock" in first paragraph. Include m1 in next superblock.
 
 Keypair from the beacon could be reused as keypair in first paragraph with added bonus that only researchers would be allowed to provide NN data.
 
