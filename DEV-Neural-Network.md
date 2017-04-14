@@ -10,9 +10,15 @@ Nodes running the NN periodically download exported statistics from boinc server
 
 ## Data sources
 
-todo
+The block-chain: Project beacons and user beacons are loaded from the block-chain. User beacons last for 6 months. Project beacons are issued and signed by Rob (who else?). Previous superblock data?
 
-Example: <https://www.worldcommunitygrid.org/boinc/stats/>
+Individual project exported stats: Downloaded as gzipped XML file from the project web via HTTP or HTTPS.
+Due to large size of the xml NN syncing is quite slow.
+
+Project (url) | compressed | uncompressed | user count
+------------- | ---------- | ------------ | ----- 
+[SETI](http://setiathome.berkeley.edu/stats/) | 105MiB | 499MiB | 1.6Mi
+[WCG](https://www.worldcommunitygrid.org/boinc/stats/) | 34MiB | 155MiB | 511ki
 
 ## Serialization format.
 
@@ -20,9 +26,25 @@ todo
 
 ## Improvements
 
+- Vulnerability to Sybil attack?
+- avoid downloading team.gz
+- reduce load on the servers
+
 ## Scalability Consideratios
 
 - dropping the team requirement
+- [#121](../issues/121)
+- [#212](../issues/212)
+
+### proposal
+
+Put an integer d in superblock. All nodes whose d bits of hash of public key matches d bits of hash of the superblock download the stats from projects. Then node shares this data, signed with it's own key, with the network. Eventually NN nodes reach a consensus on what data is correct and someone puts it into next superblock along with information how many nodes provided correct and incorrect data and new d value. Value of d is modified so just enough nodes download the stats data.
+
+Nodes choose their key-pairs by random then hash of public key is (practically) uniform value. Matching first d bits (or last, doesn't matter) selects a random subset from all the nodes. We can apply additional restrictions (minimal weight/magnitude). The average size of this selected subset is n*2^-d (where n is count of online nodes passing restrictions).
+
+If the superblock hash is somehow biased (like in PoW coins begins with zeros), we can use hash as prng like so: Put m0 in superblock and assign m1=hash(m0). Then use m1 as "hash of the superblock" in first paragraph. Include m1 in next superblock.
+
+Keypair from the beacon could be reused as keypair in first paragraph with added bonus that only researchers would be allowed to provide NN data.
 
 ## Porting to Linux
 
