@@ -8,6 +8,8 @@ Is it really a [Neural Network](http://en.wikipedia.org/wiki/Artificial_neural_n
 
 Nodes running the NN periodically download exported statistics from boinc servers. This data is then serialized into some unknown format and hashed. The hash is published to network as NeuralHash. Based on numbers of nodes publishing a given neural hash, the network selects one as the popular neural hash. Every day, then neural network data is included into the superblock. Other nodes check whether the data in the pending match the popular neural hash and only then accept the superblock.
 
+First you send a beacon and then you wait to be included into NN. (verify)
+
 ## Data sources
 
 The block-chain: Project beacons and user beacons are loaded from the block-chain. User beacons last for 6 months. Project beacons are issued and signed by Rob (who else?). Previous superblock data?
