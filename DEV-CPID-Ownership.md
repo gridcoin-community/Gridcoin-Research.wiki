@@ -2,6 +2,10 @@ See also [Erkan's task #101](https://github.com/Erkan-Yilmaz/Gridcoin-tasks/iss
 
 I have an idea for secure cpid ownership. Force the user to change cpid :)
 
+## Current situation and problems
+
+todo
+
 ## Ownership Proof
 
 External _cpid_ is The CPID we all know and is formed by server according to formula below. Internal _cross_project_id_ is randomly assigned by server, but can be changed by client as part of standard boinc cpid merging procedure.
