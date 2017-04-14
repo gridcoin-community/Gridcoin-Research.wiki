@@ -30,15 +30,16 @@ As a side effect the network will preserve owed amount when user changes his ema
 
 ## Roadmap
 
+Up to the point 8 all changes must be restricted to testnet. Then new blocks will be accepted into the production network, but not yet generated automatically. This gives a window to update. Then a leisure will enable then changes for regular users too.
+
 1. Initiate peer review of the algorithm
-2. Manually test if cpid can be changed as described
+2. Manually **test** if cpid can be changed as described
 3. Design the new beacon format
-4. Integrate new bacon format into NN code
-   - Wait for [[NN to be ported to C++|DEV-Neural-Network]] ?
+4. Integrate new bacon semantics into NN code
+   - Wait for [[NN to be ported to C++|DEV-Neural-Network]]?
 5. Implement block verify for new beacon and PoR stake blocks
-6. Modify the staking code (maybe)
+6. Modify the staking code if necessary
 7. Implement command to send beacon it the new format
-8. Test the above in **testnet***
-9. Release mandatory
-9. Initiate work on cpid changing
-11. Test everything again and release leisure
+8. Test the above in **testnet** then release mandatory update
+9. Implement boinc cpid changing and automatic sending of new beacons
+10. Test everything again and release leisure
