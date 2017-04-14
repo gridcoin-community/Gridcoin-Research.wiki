@@ -16,3 +16,5 @@ Stats and block explorer:
 Groups:
 [SteemIT](https://steemit.com/trending/gridcoin),
 [IRC help channel](https://kiwiirc.com/client/irc.freenode.net:6667/#gridcoin-help).
+
+See the list of other pages on the right: -->
