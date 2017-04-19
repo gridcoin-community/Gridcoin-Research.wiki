@@ -12,7 +12,7 @@ First you send a beacon and then you wait to be included into NN. (verify)
 
 ## Data sources
 
-The block-chain: Project beacons and user beacons are loaded from the block-chain. User beacons last for 6 months. Project beacons are issued and signed by Rob (who else?). Previous superblock data?
+The block-chain: Project beacons and user beacons are loaded from the block-chain. User beacons last for 6 months. Project beacons are issued and signed by Rob (who else?). Are previous superblock data used? Are data shared across NN nodes?
 
 Individual project exported stats: Downloaded as gzipped XML file from the project web via HTTP or HTTPS.
 Due to large size of the xml NN syncing is quite slow.
@@ -27,7 +27,7 @@ Project (url) | compressed | uncompressed | user count
 What follows are unpacked superblock contents of a superblock. Newlines and '--snip--'
 markers were added for easier viewing. The contents are stored inside a `hashboinc` field
 of first transaction. The block type is DPoR. We can see that the format is almost XML.
-XML DTD and root element wereomitted to save space (guess).
+XML DTD and root element were omitted to save space (guess).
 
 ```
 <AVERAGES>amicable numbers,94000,9414285.71;asteroids@home,12666.67,3495714.29;
@@ -78,6 +78,7 @@ Meaning of the two numbers was guessed by comparing values from output of RPC `e
 ## Scalability Consideratios
 
 - dropping the team requirement
+- each researcher takes 18 bytes in superblock
 - [#121](../issues/121)
 - [#212](../issues/212)
 
