@@ -88,6 +88,8 @@ How to verify association of beacon public key and boinc project user ID?
   * requires modification of all project servers
   * requires one request per beacon per project by all neural network nodes
 
+When to verify the assiciation without overloading the servers?
+
 * verify before accepting beacon into block
   * Every staker receiving a New beacon must make a request to the project website.
 * verify all beacons in NN
