@@ -6,6 +6,31 @@ I have an idea for secure cpid ownership. Force the user to change cpid :)
 
 todo
 
+Beacon "contract" is created ass follows:
+```
+cross_project_id is (boinc internal cross project id, not a CPID);
+boinc_user_email is (boinc email);
+hashRand is (random data);
+sOutPubKey is (beacon public key);
+
+AddContract(
+  "beacon",
+  MD5( hex( cross_project_id ) + boinc_user_email ),
+  EncodeBase64(
+    MagicFunction_probably_MD5(
+      boinc_user_email,
+      cross_project_id,
+      hashRand
+    ) + ";" +
+    hashRand.GetHex() + ";" +
+    GRCAddress + ";" +
+    sOutPubKey
+  )
+);
+
+
+```
+
 ## Ownership Proof
 
 External _cpid_ is The CPID we all know and is formed by server according to formula below. Internal _cross_project_id_ is randomly assigned by server, but can be changed by client as part of standard boinc cpid merging procedure.
