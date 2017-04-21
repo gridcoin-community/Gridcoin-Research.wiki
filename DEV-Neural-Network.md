@@ -74,6 +74,7 @@ Meaning of the two numbers was guessed by comparing values from output of RPC `e
 - reduce load on the servers
 - calculate magnitude from difference in total credit
   - exported stats RAC might be old
+- use actual binary representations in binary superblocks to reduce sizes
 
 ## Scalability Consideratios
 
