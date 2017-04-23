@@ -76,6 +76,18 @@ Meaning of the two numbers was guessed by comparing values from output of RPC `e
   - exported stats RAC might be old
 - use actual binary representations in binary superblocks to reduce sizes
 
+### Proposal to RAC calculation
+
+When a project is offline or does not update it's exported stats, NN keeps using
+the old values of User and Team RAC. This results in 
+free mag if the project is actually down or wrong mag if only the
+stats are wrong.
+
+I propose that NN should compute user magnitude based on difference in user
+total credit. There are multiple ways to do it, one I detail below.
+
+todo
+
 ## Scalability Consideratios
 
 - dropping the team requirement
