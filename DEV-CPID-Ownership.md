@@ -49,6 +49,8 @@ external_cpid == MD5( hex( SHA256/128( beacon_pubkey )) + email_address )
 
 If user has other hosts attached, they may undo our trick because the oldest _cross_project_id_ has authority. So users must detach all other hosts and re-attach them after the process is done.
 
+And I looks like I forgot that the email is not supposed to be public. In order to verify the CPID, user email address must be stored in the blockchain. This is a flaw in my proposal.
+
 ### Transition
 
 Changing CPID will naturally break user stats just like a split cpid. On the other hand, staseb.fr allows you to merge cpids and boincstats should show your total credit correctly. User balance wont be affected, only the owed amount. A solution could be to make the change mandatory after majority of owed research reward is paid out. Or we can support cpid merging in gridcoin as described below.
@@ -88,7 +90,7 @@ How to verify association of beacon public key and boinc project user ID?
   * requires modification of all project servers
   * requires one request per beacon per project by all neural network nodes
 
-When to verify the assiciation without overloading the servers?
+When to verify the association without overloading the servers?
 
 * verify before accepting beacon into block
   * Every staker receiving a New beacon must make a request to the project website.
@@ -96,5 +98,6 @@ When to verify the assiciation without overloading the servers?
   * requires one request per every beacon per project by all NN nodes
 * verify new beacons in NN
   * requires one request per New beacon per project by all NN nodes
+  * is verified only once, can be exploited
 
 Ideally, if we were able to push changes to the exported stats we could get our own stats file created which simply contained CPID:PublicKey:RAC (reducing amount of data downloaded). With new exported stats we could also push for an alternative data format such as JSON.
