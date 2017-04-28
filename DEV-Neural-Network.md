@@ -88,7 +88,7 @@ total credit. There are multiple ways to do it, (todo).
 
 (Todo description)
 
-For Tonemackay's proposal on cpid ovnership the format must be changed anyway because it uses user IDs rather then CPIDs.
+For [[Tonemackay's proposal|DEV CPID Ownership#tonemackay-proposal]] on cpid ovnership the format must be changed anyway because it uses user IDs rather then CPIDs.
 
 ## Scalability Considerations
 
@@ -109,5 +109,5 @@ Keypair from the beacon could be reused as keypair in first paragraph with added
 
 ## Porting to Linux
 
-Preferably rewrite to C++.
+Preferably rewrite to C++. Ravon opened [a Task](../issues/289) on it.
 
