@@ -84,11 +84,13 @@ free mag if the project is actually down or wrong mag if only the
 stats are wrong.
 
 I propose that NN should compute user magnitude based on difference in user
-total credit. There are multiple ways to do it, one I detail below.
+total credit. There are multiple ways to do it, (todo).
 
-todo
+(Todo description)
 
-## Scalability Consideratios
+For Tonemackay's proposal on cpid ovnership the format must be changed anyway because it uses user IDs rather then CPIDs.
+
+## Scalability Considerations
 
 - dropping the team requirement
 - each researcher takes 18 bytes in superblock
