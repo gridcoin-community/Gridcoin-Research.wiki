@@ -6,7 +6,7 @@ I have an idea for secure cpid ownership. Force the user to change cpid :)
 
 todo
 
-Beacon "contract" is created ass follows:
+Beacon "contract" is created as follows:
 ```
 cross_project_id is (boinc internal cross project id, not a CPID);
 boinc_user_email is (boinc email);
@@ -17,7 +17,7 @@ AddContract(
   "beacon",
   MD5( hex( cross_project_id ) + boinc_user_email ),
   EncodeBase64(
-    MagicFunction_probably_MD5( {CPIDv2 in cpid.cpp}
+    MagicFunction_probably_MD5( //CPIDv2 in cpid.cpp
       boinc_user_email,
       cross_project_id,
       hashRand
