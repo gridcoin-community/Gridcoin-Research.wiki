@@ -35,28 +35,43 @@ Once the data structure is created the `qtExecuteGenericFunction` is called whic
 
 With the network set, the C++ function `qtSyncWithDPORNodes` is called (located in bitcoingui.cpp). This function calls the `SyncCPIDsWithDPORNodes(string sData)` .NET function via COM.
 
-*Note: the string data passed via COM are is converted into a QString.*
+*Note: the string data passed via COM is converted into a QString.*
 
 ## Current VB.NET Implementation
 
-The `execute syncdpor2` command kicks of a full syncronization by calling the `CompleteSync` function inside the `modPersistedDataSystem.vb` file.
+The entry point that starts the sync process in .NET is the `SyncCPIDsWithDPORNodes` function located in **Utilization.vb**. The data passed to this function from C++ is stored in a private field called `msSyncData` and then `SyncDPOR2` is called (**located in modPersistedDataSystem.vb**).
+
+`SyncDPOR2` checks to see if the sync can run. It does this by checking the following conditions:
+
+- If the time difference since last sync is > 10 minutes then sync
+- Only sync if the **disableneuralnetwork** config option is `false`.
+
+If the conditions above are met then the `CompleteSync` function is run on a new thread.
 
 Here is a high level overview of the steps that happen in the `CompleteSync` function (further details will follow):
 
-1. Check to see if the sync can run. (TODO: Find out time interval since last sync requirements)
+1. Check to see if the sync can run (does the same time check again).
 2. If can sync then call `EnsureNNDirExists` this function checks to see if the **NeuralNetwork** folder exists. If not it creates it.
-3. Call `EnsureTeamIsSynchronized`. 
+3. Call `EnsureTeamIsSynchronized`.
 4. Call `UpdateMagnitudesPhase1`.
 5. Call  `UpdateMagnitudes`.
 6. If the **exportmagnitude** config option is enabled then `ExportToCSV2` is called which creates a CSV file.
 7. Finally the LastSync time is set and then the `StoreHistoricalMagnitude` function is called which logs magnitueds for charting.
 
 ## Further Details
-TODO: List in detail what happens in each function.
 
+- TODO: Explain `EnsureTeamIsSynchronized`
+- TODO: Explain `UpdateMagnitudesPhase1`
+- TODO: Explain `UpdateMagnitudes`
+- TODO: Explain `ExportToCSV2`
+- TODO: Explain `StoreHistoricalMagnitude`
 
 ## File Formats
 TODO: Explain the format of specification of each file in the NeuralNetwork folder.
 
 ## Suggested Improvements
-TODO: Recommended improvements. Stoe data in sqlite etc. 
+- Don't run both timer processes in **main.cpp** as could cause a race condition. 
+- Only download the project stats file when the Last-Modified Content header is different to the one that was last downloaded. e.g. `curl -sI https://download.worldcommunitygrid.org/boinc/stats/user.xml.gz 2>&1 | grep 'Last-Modified:'`
+- Store the downloaded and computed magnitudes in a sqlite database and use paging in the new UI to make loading data quicker and use less memory.
+
+TODO: Add more improvements.
