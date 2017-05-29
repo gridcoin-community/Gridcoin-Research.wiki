@@ -81,7 +81,11 @@ if (dAge > 86400 - dWindow) && < (86400 + dWindow) {
 ```
     
 ## UpdateMagnitudesPhase1
-TODO: explain `UpdateMagnitudesPhase1`.
+### Highlevel
+The UpdateMagnitudesPhase1 Function first extracts the fields from the generated xml into variables of their subsequent data types. It then calls 'UpdateSuperblockAgeAndQuorumHash'
+Afterwards it splits the whitelist into its components, first extracting its rows, then its columns. Each individual data field is then added as a new entry into a data structure. For each row processed, a time stamp of when it will expire 14 days? in the future and when it was synced is added. This data structure is then stored in the data warehouse with a call to store(). 
+The process of parsing the entry into a data structure is then repeated for the CPID. Again an expiry and sync date is added and it is stored in the data warehouse. 
+Afterwards it calls the 'DownloadGZipFiles' sub of the 'clsBoincProjectDownload' module. 
 
 ## UpdateMagnitudes
 TODO: explain `UpdateMagnitudes`.
