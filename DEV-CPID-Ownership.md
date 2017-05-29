@@ -4,7 +4,7 @@ I have an idea for secure cpid ownership. Force the user to change cpid :)
 
 ## Current situation and problems
 
-todo
+Each BOINC client generates an internal cross-project ID, which is the MD5 of the concatenation of its domain name, IP address, free disk space, and a timestamp. This is reported to the projects to which the client is attached. The projects convert it to an external cross-project ID by hashing it with the client's email address (this is intended to prevent spoofing). The external ID is exported in statistics files. 
 
 Beacon "contract" is created as follows:
 ```
