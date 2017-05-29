@@ -60,14 +60,60 @@ Here is a high level overview of the steps that happen in the `CompleteSync` fun
 
 ## Further Details
 
-- TODO: Explain `EnsureTeamIsSynchronized`
-- TODO: Explain `UpdateMagnitudesPhase1`
-- TODO: Explain `UpdateMagnitudes`
-- TODO: Explain `ExportToCSV2`
-- TODO: Explain `StoreHistoricalMagnitude`
+## EnsureTeamIsSynchronized
+The purpose of the `EnsureTeamIsSynchronized` function is to decide if the project data should be deleted from the **NeuralNetwork** folder or not. It does this by extracting the `double` located in `<QUORUMDATA><AGE>` and then checking the following conditions match.
+
+```
+const SYNC_THRESHHOLD = 60 * 24; // 24 hours
+double dWindow = 60 * 60; // 1 hour before and 1 hour after superblock expires
+if (dAge > 86400 - dWindow) && < (86400 + dWindow) {
+    double lAgeOfMaster = GetUnixFileAge("NeuralNetwork\db.dat");
+    if (lAgeOfMaster > SYNC_THRESHHOLD) {
+        // delete the following project files
+        
+        // db.dat
+        // *.gz
+        // *master.dat
+        // *team.xml
+        // *team.gz
+    }
+}
+```
+    
+## UpdateMagnitudesPhase1
+TODO: explain `UpdateMagnitudesPhase1`.
+
+## UpdateMagnitudes
+TODO: explain `UpdateMagnitudes`.
+
+## ExportToCSV2
+TODO: explain `ExportToCSV2`.
+
+## StoreHistoricalMagnitude
+TODO: explain `StoreHistoricalMagnitude`.
 
 ## File Formats
-TODO: Explain the format of specification of each file in the NeuralNetwork folder.
+
+**db.dat** contains a list of records in the following format:
+
+```xml
+<project>
+  <name>amicable numbers</name>
+  <team_name>gridcoin</team_name> 
+  <id>41</id> 
+  <username>arsen.salamakha</username> 
+  <country>Ukraine</country> 
+  <create_time>1485239383</create_time> 
+  <total_credit>5523968.037592</total_credit> 
+  <expavg_credit>130322.766114</expavg_credit> 
+  <expavg_time>1495584518.746753</expavg_time> 
+  <cpid>a2e48b7a0466a6166dab13ec6ca1bff5</cpid> 
+  <teamid>1806</teamid> 
+  <has_profile/>
+</project>
+```
+
+TODO: Explain the rest of files in the NeuralNetwork folder.
 
 ## Suggested Improvements
 - Don't run both timer processes in **main.cpp** as could cause a race condition. 
