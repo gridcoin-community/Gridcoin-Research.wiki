@@ -76,7 +76,7 @@ Meaning of the two numbers was guessed by comparing values from output of RPC `e
   - exported stats RAC might be old
 - use actual binary representations in binary superblocks to reduce sizes
 
-## Sybil Attacks
+### Sybil Attacks
 
 A Sybil attack could be diverted by publishing the hash as part of a transaction. The transaction value could be balanced in a way to make an attack unfeasible. For example limitOfAttainablePORGRC/numberOfBeacons.
 
