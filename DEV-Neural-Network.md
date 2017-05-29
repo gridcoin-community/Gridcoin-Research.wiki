@@ -76,6 +76,10 @@ Meaning of the two numbers was guessed by comparing values from output of RPC `e
   - exported stats RAC might be old
 - use actual binary representations in binary superblocks to reduce sizes
 
+## Sybil Attacks
+
+A Sybil attack could be diverted by publishing the hash as part of a transaction. The transaction value could be balanced in a way to make an attack unfeasible. For example limitOfAttainablePORGRC/numberOfBeacons.
+
 ### Proposal to RAC calculation
 
 When a project is offline or does not update it's exported stats, NN keeps using
