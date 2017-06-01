@@ -1,5 +1,5 @@
 Let me put down my ideas for changes and improvements. Mostly for staking mechanism
-and magnitude calculation. For discussion, please use [this issue](../../issues/341).
+and magnitude calculation. For discussion, please use [this issue](/gridcoin/Gridcoin-Research/issues/341).
 
 ## Coinbase transactions
 
