@@ -103,6 +103,14 @@ Individual magnitude is average of all his magnitude in all projects.
 Magnitude in a project is current Recent Average Credit of individual
 divided by RAC of team Gridcoin in that project.
 
+   IndPrjMag := (IndPrjRAC / TeamPrjRAC) / ProjectCount * Const
+   Magnitude := Sum[i]( IndPrjMag[i] )
+
+Which is equivalent to:
+
+   IndPrjMag2 := (IndPrjRAC / TeamPrjRAC) * Const
+   Magnitude := Avg[i]( IndPrjMag2[i] )
+
 Usage of RAC in mag calculation may cause issues because:
 Different projects decay rac differently.
 When a project stats are not updated the rac stays same, thus magnitude is
@@ -115,6 +123,10 @@ I propose to replace recent average credit with difference in total credit.
 And add a check for zero or negative team credit difference.
 This way all contribution is preserved.
 The superblock format must be changed for this to work.
+
+   CreditDif = TotalCredit - prev.TotalCredit
+   IndPrjMag := (IndPrjDif / TeamPrjDif) * Const
+   Mag := Avg[i]( IndPrjMag[i] )
 
 This will become more clear when a working prototype is created.
 
