@@ -6,32 +6,32 @@ and magnitude calculation.
 Every block contains so called _coinbase_ as a first transaction. This transaction
 was used to pay proof-of-work block reward, since migration to PoS the output
 must be empty. The second transaction in every PoS (as in non-PoW) block is reserved
-for CoinStake. Multiple inputs to coinstake are allowed, but only the firs is used
+for CoinStake. Multiple inputs to coinstake are allowed, but only the first is used
 to calculate proof of stake and usually only one input is filled. The first output
 must be empty (why?). Second and third outputs are to same address as coins staked
 from and value is sum of inputs, block fees, interest and research reward. So called 
-BoincHash field is used to authorize the reward and contains gridcoin specific keys,
+BoincHash field is used to authorize the reward and contains Gridcoin specific keys,
 values, cpid and is signed by beacon keys. This field is included not in the coinstake
 transaction where all the reward is, but in the coinbase transaction which is illogical
-and reason for #303.
+and reason for [#303](https://github.com/gridcoin/Gridcoin-Research/issues/303).
 
 ### Coinbase proposal
 
 I propose to merge both coinbase and coinstake transactions into one. This can save some
-bytes for each block and make easy to determine type of reward transaction (dpor or pos)
+bytes for each block and make it easy to determine the type of reward transaction (dpor or pos)
 and more details to show in wallet gui.
 
-Of course, the the PoW bug/feature (#332) should be fixed in this change or sooner.
+Of course, the PoW bug/feature ([#332](https://github.com/gridcoin/Gridcoin-Research/issues/332)) should be fixed in this change or sooner.
 
 ### BoincHash proposal
 
-I also would like to see better format of BoincHash field. Currently it is just string with
+I also would like to see better format of the BoincHash field. Currently it is just a string with
 custom separator format. Ideal would be binary serialization, or header-less XML.
 
 ## Reward calculation
 
 Currently research reward is calculated inaccurately and changes depending on number of
-days/blocks since previous reward. If less than 10 blocks passed, reward is zero and is
+days/blocks since the previous reward. If less than 10 blocks passed, the reward is zero and is
 not counted as a reward at all.
 Or if more than 6 months (6*30*1000 blks) passed or no previous reward was found, Newbie boost is used,
 which I won't be covering here.
@@ -50,11 +50,11 @@ researcher over some unknown time (6 month? all time?).
 
 As we can see the calculation is not accurate at all, especially for less often staking 
 miners with low balance. Temporary increase or dips in magnitude are not taken into
-account. If a NN glitch occurs and individual magnitude goes well up (or down) and he
-has the luck to stake, he rewarded with too high (or low) amount.
+account. If a NN glitch occurs and individual magnitude goes well up (or down) and the user 
+has the luck to stake, he is rewarded with too high (or low) amount.
 
 And we can also see that the Savings account was a rumor. No owed reward is saved.
-RSA Fulfilment percent is not included in calculation. Once a reward is staked all
+RSA Fulfilment percent is not included in the calculation. Once a reward is staked, all
 past under/over payments are forgotten.
 
 ### Reward proposal
@@ -78,7 +78,7 @@ Researchers magnitude is calculated in the Neural Network
 (which is not a neural network, just a silly name).
 Individual magnitude is average of all his magnitude in all projects.
 Magnitude in a project is current Recent Average Credit of individual
-divided by RAC of team gridcoin in that project.
+divided by RAC of team Gridcoin in that project.
 
 Usage of RAC in mag calculation may cause issues because:
 Different projects decay rac differently.
@@ -95,29 +95,29 @@ The superblock format must be changed for this to work.
 
 ## Neural network providers
 
-Currently neural network (NN) is implemented only for windows wallets. All
+Currently neural network (NN) is implemented only for Windows wallets. All
 NN nodes regularly download user statistics from project servers. This is
 not problem yet, but may place too large load on the servers when NN
-is installed on more nodes or more people joining the network.
+is installed on more nodes or more people join the network.
 
-There was Some discussion in issue #212 on how to scale the data gathering
+There was some discussion in issue ([#212](https://github.com/gridcoin/Gridcoin-Research/issues/212)) on how to scale the data gathering
 phase back. I believe that NN should run only on subset of active nodes and
-this subset determined fair and dynamic.
+this subset should be determined fair and dynamic.
 
 ### Data Gathering proposal
 
 The main questions are:
 * how to determine the subset of nodes
 * secure voting on NN data
-* who is allowed to stake the super block
+* who is allowed to stake the superblock
 
-I propose new superblock voting and staking mechanism. It works in
+I propose a new superblock voting and staking mechanism. It works in
 periods: registration, voting and staking period.
 
 #### Registration period
 
 Nodes that wish to participate must stake a block during
-an *registration period*. A public key (beacon key can be reused) is
+a *registration period*. A public key (beacon key can be reused) is
 included in the registration stake. The ProofHash is hashed again with
 a constant and the registration is only valid if it is less than
 a registration difficulty target thus further limiting the number
@@ -128,7 +128,7 @@ of registered nodes.
 With some not yet determined event a *voting period* is initiated
 network-wide at the same time. All registered nodes start downloading
 stats data from project servers. This may seem wrong, to initiate at the
-same time, but it is only way to ensure the stats don't change much.
+same time, but it is the only way to ensure the stats don't change much.
 As soon as node hash finished extracting and processing the data into
 a sharable form, it sends a *vote transaction*.
 
@@ -153,7 +153,7 @@ bytes on the signature but realized that staked coins must mature first.
 #### Superblock Staking period
 
 With another not yet determined event the *voting period* is ended and
-after 15 more block a *staking period* is initiated. In this period,
+after 15 more blocks a *staking period* is initiated. In this period,
 the superblock should be staked. Only superblock matching the most popular
 vote and signed with the registration keys is allowed.
 
@@ -171,7 +171,7 @@ Immediately after staking a superblock, the *staking period* is ended.
 No more superblock are allowed outside of that period. After one
 registration period, immediately starts another one for the next iteration.
 
-Node that staked a superblock receives a block reward. Other nodes
+The node that staked a superblock receives a block reward. Other nodes
 that placed a winning vote (voted for sb that was then staked) also receive
 a reward, but later, in a coinstake transaction. The amount of both rewards
 should be wisely chosen or even can be made calculated from difficulty etc.
