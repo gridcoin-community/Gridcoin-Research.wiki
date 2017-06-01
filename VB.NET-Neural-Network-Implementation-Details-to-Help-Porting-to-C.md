@@ -156,9 +156,9 @@ Remaining rows contain CPID data split into an array using `<COL>`.
 
 // array of decoded Base64 data
 [0] = CPIDv2
-[1] = BlockHash
+[1] = BlockHash (what is this?)
 [2] = Address
-[3] = Not sure (041afaf239628de6cbed82b3613c94cc1967c29df3ba23294827cc2f82ab11ee7d5e6b54b1eed77cd1a55494add8f5bf74276dc314b39484c5abcdc475602ee506)
+[3] = Beacon public key (Not sure 041afaf239628de6cbed82b3613c94cc1967c29df3ba23294827cc2f82ab11ee7d5e6b54b1eed77cd1a55494add8f5bf74276dc314b39484c5abcdc475602ee506)
 ```
 
 
