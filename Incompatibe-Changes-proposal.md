@@ -101,3 +101,74 @@ is installed on more nodes or more people joining the network.
 There was Some discussion in issue #212 on how to scale the data gathering
 phase back. I believe that NN should run only on subset of active nodes and
 this subset determined fair and dynamic.
+
+### Data Gathering proposal
+
+The main questions are:
+* how to determine the subset of nodes
+* secure voting on NN data
+* who is allowed to stake the super block
+
+I propose new superblock voting and staking mechanism. It works in
+periods: registration, voting and staking period.
+
+#### Registration period
+
+Nodes that wish to participate must stake a block during
+an *registration period*. A public key (beacon key can be reused) is
+included in the registration stake. The ProofHash is hashed again with
+a constant and the registration is only valid if it is less than
+a registration difficulty target thus further limiting the number
+of registered nodes.
+
+#### Data gathering and Voting period
+
+With some not yet determined event a *voting period* is initiated
+network-wide at the same time. All registered nodes start downloading
+stats data from project servers. This may seem wrong, to initiate at the
+same time, but it is only way to ensure the stats don't change much.
+As soon as node hash finished extracting and processing the data into
+a sharable form, it sends a *vote transaction*.
+
+The vote transaction should contain hash of the superblock and must be
+signed with the key used in registration.
+To prevent nodes from capturing other votes and just sending the
+trending hash without actually processing the stats, the vote is
+composed as follows:
+
+     Vote1 = H(C1 + H(data)) + RegBlk + H(RegBlk + RegMerkle + H(data))
+     Vote = Vote1 + Sign(Vote1,RegSecret)
+
+where plus is concatenation, _H_ is sha256, _C1_ is constant,
+_RegBlk_ is hash of the registration block, _RegMerkle_ is merkle root
+of the registration block, data is the serialized superblock data,
+_Sig_(data,key) is signature function and
+_RegSecret_ is the secret key used in registration.
+
+I thought about using the same coins as in registration stake to save few
+bytes on the signature but realized that staked coins must mature first.
+
+#### Superblock Staking period
+
+With another not yet determined event the *voting period* is ended and
+after 15 more block a *staking period* is initiated. In this period,
+the superblock should be staked. Only superblock matching the most popular
+vote and signed with the registration keys is allowed.
+
+Number of total registered nodes, wining votes and all other votes is
+also recorded
+alongside the superblock (not hashed, but still signed and checked).
+From the numbers a new registration difficulty target is calculated.
+
+To decrease the delay, superblock staking is performed with registration
+block hash instead of coin UTXO and at a difficulty calculated from
+the number of winning votes. This paragraph may evoke some mistrust, but
+it becomes clear after reading about research beacon staking.
+
+Immediately after staking a superblock, the *staking period* is ended.
+No more superblock are allowed outside of that period. After one
+registration period, immediately starts another one for the next iteration.
+
+## DPoR Staking weight-boost
+
+...
