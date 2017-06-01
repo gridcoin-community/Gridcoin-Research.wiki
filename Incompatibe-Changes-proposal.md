@@ -21,6 +21,8 @@ I propose to merge both coinbase and coinstake transactions into one. This can s
 bytes for each block and make easy to determine type of reward transaction (dpor or pos)
 and more details to show in wallet gui.
 
+Of course, the the PoW bug/feature (#332) should be fixed in this change or sooner.
+
 ### BoincHash proposal
 
 I also would like to see better format of BoincHash field. Currently it is just string with
