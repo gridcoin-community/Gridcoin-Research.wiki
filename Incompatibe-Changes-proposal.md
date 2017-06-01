@@ -218,7 +218,7 @@ should be wisely chosen or even can be made calculated from difficulty etc.
 
 ## Kernel Note
 
-On Nova-Coin wiki is this note:
+On [Nova-Coin wiki](/novacoin-project/novacoin/wiki/Kernel) is this note:
 
 > Neither block nor transaction hash should be used here as they can be
 > generated in vast quantities so as to generate blocks faster, degrading
