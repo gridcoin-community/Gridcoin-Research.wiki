@@ -18,3 +18,19 @@ and reason for #303.
 I propose to merge both coinbase and coinstake transactions into one. This can save some
 bytes for each block and make easy to determine type of reward transaction (dpor or pos)
 and more details to show in wallet gui.
+
+## Reward calculation
+
+Currently research reward is calculated inaccurately and changes depending on number of
+days/blocks since previous reward. If less than 10 blocks passed, reward is zero and is
+not counted as a reward at all. If less than 20 days (20000 blocks) passed, the reward is:
+
+     AccrualAge * MagnitudeUnit * (PreviousMagnitude + CurrentMagnitude) / 2 coins.
+
+If more than 20 days but less than 6 months passed, then the reward is:
+
+     AccrualAge * MagnitudeUnit * (PreviousMagnitude + CurrentMagnitude + LifetimeAvgMagnitude) / 3 coins.
+
+Where AccrualAge is number of days since last reward, PreviousMagnitude is magnitude at the
+time of last reward, LifetimeAvgMagnitude is supposed to be average magnitude of the
+researcher over some unknown time (6 month? all time?).
