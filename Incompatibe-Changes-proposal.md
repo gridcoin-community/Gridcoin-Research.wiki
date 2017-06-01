@@ -15,13 +15,13 @@ values, cpid and is signed by beacon keys. This field is included not in the coi
 transaction where all the reward is, but in the coinbase transaction which is illogical
 and reason for #303.
 
-## Coinbase proposal
+### Coinbase proposal
 
 I propose to merge both coinbase and coinstake transactions into one. This can save some
 bytes for each block and make easy to determine type of reward transaction (dpor or pos)
 and more details to show in wallet gui.
 
-## BoincHash proposal
+### BoincHash proposal
 
 I also would like to see better format of BoincHash field. Currently it is just string with
 custom separator format. Ideal would be binary serialization, or header-less XML.
@@ -55,6 +55,8 @@ And we can also see that the Savings account was a rumor. No owed reward is save
 RSA Fulfilment percent is not included in calculation. Once a reward is staked all
 past under/over payments are forgotten.
 
+### Reward proposal
+
 Therefore I propose to calculate reward from weighted average of magnitudes in
 superblock since previous reward. More detailed in the following formula:
 
@@ -82,6 +84,9 @@ When a project stats are not updated the rac stays same, thus magnitude is
 calculated wrong and too much reward is distributed. When a project goes
 offline, magnitude falls to zero.
 
+### Magnitude proposal
 
 I propose to replace recent average credit with difference in total credit.
+And add a check for zero or negative team credit difference.
 This way all contribution is preserved.
+The superblock format must be changed for this to work.
