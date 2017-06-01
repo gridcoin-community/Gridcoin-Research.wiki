@@ -15,9 +15,16 @@ values, cpid and is signed by beacon keys. This field is included not in the coi
 transaction where all the reward is, but in the coinbase transaction which is illogical
 and reason for #303.
 
+## Coinbase proposal
+
 I propose to merge both coinbase and coinstake transactions into one. This can save some
 bytes for each block and make easy to determine type of reward transaction (dpor or pos)
 and more details to show in wallet gui.
+
+## BoincHash proposal
+
+I also would like to see better format of BoincHash field. Currently it is just string with
+custom separator format. Ideal would be binary serialization, or header-less XML.
 
 ## Reward calculation
 
@@ -48,8 +55,8 @@ And we can also see that the Savings account was a rumor. No owed reward is save
 RSA Fulfilment percent is not included in calculation. Once a reward is staked all
 past under/over payments are forgotten.
 
-Therefore I propose to calculate reward from average of magnitudes in superblock since
-previous reward. More detailed in the following formula:
+Therefore I propose to calculate reward from weighted average of magnitudes in
+superblock since previous reward. More detailed in the following formula:
 
     reward := Sum[i](
       superblock[i].mag[cpid] * min(0, 
@@ -60,3 +67,21 @@ previous reward. More detailed in the following formula:
 
 where *prev* is previous reward transaction,
 *i* goes from the superblock that precedes *prev* to the current superblock.
+
+## Magnitude calculation
+
+Researchers magnitude is calculated in the Neural Network
+(which is not a neural network, just a silly name).
+Individual magnitude is average of all his magnitude in all projects.
+Magnitude in a project is current Recent Average Credit of individual
+divided by RAC of team gridcoin in that project.
+
+Usage of RAC in mag calculation may cause issues because:
+Different projects decay rac differently.
+When a project stats are not updated the rac stays same, thus magnitude is
+calculated wrong and too much reward is distributed. When a project goes
+offline, magnitude falls to zero.
+
+
+I propose to replace recent average credit with difference in total credit.
+This way all contribution is preserved.
