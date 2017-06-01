@@ -90,3 +90,14 @@ I propose to replace recent average credit with difference in total credit.
 And add a check for zero or negative team credit difference.
 This way all contribution is preserved.
 The superblock format must be changed for this to work.
+
+## Neural network providers
+
+Currently neural network (NN) is implemented only for windows wallets. All
+NN nodes regularly download user statistics from project servers. This is
+not problem yet, but may place too large load on the servers when NN
+is installed on more nodes or more people joining the network.
+
+There was Some discussion in issue #212 on how to scale the data gathering
+phase back. I believe that NN should run only on subset of active nodes and
+this subset determined fair and dynamic.
