@@ -103,13 +103,13 @@ Individual magnitude is average of all his magnitude in all projects.
 Magnitude in a project is current Recent Average Credit of individual
 divided by RAC of team Gridcoin in that project.
 
-   IndPrjMag := (IndPrjRAC / TeamPrjRAC) / ProjectCount * Const
-   Magnitude := Sum[i]( IndPrjMag[i] )
+    IndPrjMag := (IndPrjRAC / TeamPrjRAC) / ProjectCount * Const
+    Magnitude := Sum[i]( IndPrjMag[i] )
 
 Which is equivalent to:
 
-   IndPrjMag2 := (IndPrjRAC / TeamPrjRAC) * Const
-   Magnitude := Avg[i]( IndPrjMag2[i] )
+    IndPrjMag2 := (IndPrjRAC / TeamPrjRAC) * Const
+    Magnitude := Avg[i]( IndPrjMag2[i] )
 
 Usage of RAC in mag calculation may cause issues because:
 Different projects decay rac differently.
