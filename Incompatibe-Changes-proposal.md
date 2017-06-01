@@ -169,6 +169,11 @@ Immediately after staking a superblock, the *staking period* is ended.
 No more superblock are allowed outside of that period. After one
 registration period, immediately starts another one for the next iteration.
 
+Node that staked a superblock receives a block reward. Other nodes
+that placed a winning vote (voted for sb that was then staked) also receive
+a reward, but later, in a coinstake transaction. The amount of both rewards
+should be wisely chosen or even can be made calculated from difficulty etc.
+
 ## DPoR Staking weight-boost
 
 ...
