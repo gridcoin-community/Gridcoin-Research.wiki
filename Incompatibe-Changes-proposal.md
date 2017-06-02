@@ -175,6 +175,12 @@ Invalid registration is still a valid block with valid rewards.
     PH2 := H(C2 + ProofHash)
     if PH2 < RegTarget then ValidRegistration
 
+Some may see this as attempt to centralize magnitude calculation, but
+that is not the intention. Anyone has a fair chance to get selected for
+voting and production of superblock data if he manages to stake with the
+right proofhash. It is expected that the registration difficulty will be
+low so almost all coin stakes will be valid registrations.
+
 #### Data gathering and Voting period
 
 Voting period is started by a special PoS block. This block is only
