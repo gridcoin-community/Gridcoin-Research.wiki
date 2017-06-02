@@ -124,9 +124,9 @@ And add a check for zero or negative team credit difference.
 This way all contribution is preserved.
 The superblock format must be changed for this to work.
 
-   CreditDif = TotalCredit - prev.TotalCredit
-   IndPrjMag := (IndPrjDif / TeamPrjDif) * Const
-   Mag := Avg[i]( IndPrjMag[i] )
+    CreditDif = TotalCredit - prev.TotalCredit
+    IndPrjMag := (IndPrjDif / TeamPrjDif) * Const
+    Mag := Avg[i]( IndPrjMag[i] )
 
 This will become more clear when a working prototype is created.
 
