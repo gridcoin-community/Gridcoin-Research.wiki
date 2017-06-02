@@ -152,6 +152,16 @@ The main questions are:
 I propose a new superblock voting and staking mechanism. It works in
 three periods: registration, voting and staking period.
 
+* Target for superblock is 24 hours (1000 blocks).
+* 4 hours (160) for voting
+* 20 minutes (15) wait
+* reserved 20 minutes (15) for staking period
+* 10 hours (410) wait
+* avgerage 9.5h (400) randomized delay
+
+It is expected the moment of processing stats data will drift over time
+and allow nodes that are not 24/7 to participate. Must be tested.
+
 #### Registration period
 
 Nodes that wish to participate must stake a standard PoS block during
@@ -167,7 +177,21 @@ Invalid registration is still a valid block with valid rewards.
 
 #### Data gathering and Voting period
 
-With some not yet determined event a *voting period* is initiated
+Voting period is started by a special PoS block. This block is only
+special if 10 or more hours (410) passed since superblock and a second
+proofhash (PH3) is less than target. This PH3 is calculated like PH2
+in the previous section, but with different constant C3.
+Difficulty target for PH3 is set constant to 1/550.
+This luck-factor is included to make data-gathering less regular. 
+
+| blocks since superblock |  probability that period already started |
+|--:|:--|
+| 400| 0%  |
+| 600| 37% |
+| 800| 62% |
+|1300| 90% |
+
+The *voting period* is initiated
 network-wide at the same time. All registrations are evaluated
 and the registered nodes start downloading
 stats data from project servers. This may seem wrong, to initiate at the
@@ -198,8 +222,7 @@ I thought about using the same coins as in registration stake to save few
 bytes on the signature but realized that staked coins must mature first.
  
 #### Superblock Staking period
-
-With another not yet determined event the *voting period* is ended and
+The *voting period* is ended after 160 blocks passed (~4 hours) and
 after 15 more blocks a *staking period* is initiated. In this period,
 the superblock should be staked. Only superblock matching the most popular
 vote and signed with the registration keys is allowed.
@@ -218,6 +241,10 @@ it becomes clear after reading about research beacon staking.
     ProofHash = H( RegBlk + RegMerkle + StakeModifier + nTimeTx );
     Target = f(NumOfWinnigVotes)
     if ProofHash < Target then ValidSuperblockStake
+
+It is not important who stakes the superblock: it is only one block so
+the network won't be disturbed as much by adversary node not including
+transactions and hash of the data is already predetermined by votes.
 
 Immediately after staking a superblock, the *staking period* is ended.
 No more superblock are allowed outside of that period. After one
