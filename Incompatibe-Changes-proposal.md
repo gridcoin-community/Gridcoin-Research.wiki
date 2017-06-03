@@ -153,11 +153,11 @@ I propose a new superblock voting and staking mechanism. It works in
 three periods: registration, voting and staking period.
 
 * Target for superblock is 24 hours (1000 blocks).
-* 4 hours (160) for voting
-* 20 minutes (15) wait
-* reserved 20 minutes (15) for staking period
-* 10 hours (410) wait
-* avgerage 9.5h (400) randomized delay
+* 14.5 hours (600) wait
+  * 4 hours (160) for voting
+  * 20 minutes (15) wait
+  * reserved 20 minutes (15) for staking period
+* avgerage 9.5 hours (400) randomized delay
 
 It is expected the moment of processing stats data will drift over time
 and allow nodes that are not 24/7 to participate. Must be tested.
@@ -181,21 +181,30 @@ voting and production of superblock data if he manages to stake with the
 right proofhash. It is expected that the registration difficulty will be
 low so almost all coin stakes will be valid registrations.
 
-#### Data gathering and Voting period
+#### Data gathering initiation
 
-Voting period is started by a special PoS block. This block is only
-special if 10 or more hours (410) passed since superblock and a second
+Voting period is started by a special PoS block called *initiation block*.
+This block is only special if 14.5 or more hours (600) passed since
+the previous initiation block and a second
 proofhash (PH3) is less than target. This PH3 is calculated like PH2
-in the previous section, but with different constant C3.
-Difficulty target for PH3 is set constant to 1/550.
+in the previous section, but with different constant (C3).
+Difficulty target for PH3 is set constant to 1/500.
+Probability of initiation block being already staked after 
+specific amount of blocks is in the table below.
 This luck-factor is included to make data-gathering less regular. 
 
-| blocks since superblock |  probability that period already started |
+| blocks since |  probability |
 |--:|:--|
-| 400| 0%  |
-| 600| 37% |
-| 800| 62% |
-|1300| 90% |
+| 600| 0%  |
+| 800| 33% |
+|1000| 55% |
+|1400| 80% |
+|2000| 94% |
+
+The values presented above are only suggestions. It can be changed to
+less-random or more random if necessary.
+
+#### Data gathering and Voting period
 
 The *voting period* is initiated
 network-wide at the same time. All registrations are evaluated
@@ -228,6 +237,7 @@ I thought about using the same coins as in registration stake to save few
 bytes on the signature but realized that staked coins must mature first.
  
 #### Superblock Staking period
+
 The *voting period* is ended after 160 blocks passed (~4 hours) and
 after 15 more blocks a *staking period* is initiated. In this period,
 the superblock should be staked. Only superblock matching the most popular
@@ -255,6 +265,13 @@ transactions and hash of the data is already predetermined by votes.
 Immediately after staking a superblock, the *staking period* is ended.
 No more superblock are allowed outside of that period. After one
 registration period, immediately starts another one for the next iteration.
+
+There is a possibility of never staking the superblock, caused by
+network not reaching vote consensus
+or all nodes with the popular vote going offline.
+Missing superblock is bad for the network, but it is not expected
+to happen often. But in that case, a new attempt will be made next day.
+
 
 The node that staked a superblock receives a block reward. Other nodes
 that placed a winning vote (voted for sb that was then staked) also receive
