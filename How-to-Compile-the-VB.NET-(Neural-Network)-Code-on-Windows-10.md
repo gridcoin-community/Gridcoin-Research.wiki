@@ -1,4 +1,4 @@
-This short tutorial explains how to compile the Neural Network code on a Windows 10 machines. In order to proceed you will need to install Visual Studio but the free version will work.
+This short tutorial explains how to compile the Neural Network code on a Windows 10 machines. In order to proceed you will need to install Visual Studio but the free version will work. You also need an existing installation of Gridcoin to copy some dll files. 
 
 ## Step 1: Download and Install Visual Studio Community
 
