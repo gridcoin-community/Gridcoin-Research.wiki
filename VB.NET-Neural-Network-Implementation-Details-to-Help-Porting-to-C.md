@@ -1,6 +1,8 @@
 ## Introduction
 This is a work in progress document to help prepare us for porting the NN code into C++. The document will contain implementation details of the current VB.NET code, info of file formats and suggested improvements.
 
+See also [[DEV-Neural-Network]]. Merge? Btw thank you for this doc.
+
 ## How the C++ Communicates with .NET
 
 The sync process is kicked off by one of the following:
