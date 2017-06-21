@@ -278,6 +278,23 @@ that placed a winning vote (voted for sb that was then staked) also receive
 a reward, but later, in a coinstake transaction. The amount of both rewards
 should be wisely chosen or even can be made calculated from difficulty etc.
 
+##Beacons
+
+Currently the main problem with the beacons is that when a client moves its funds from one wallet to another he also needs to dump his private keys and reimport them to his new wallet. This is not safe, and a hassle for the user. Also beacons can be curently deleted by a single awesome user, which is not optimal (RTM is still awesome for doing this though). It could be solved by the following scheme:
+A new beacon address is generated, with its private and public key hardcoded into 
+the wallet. Every client imports this key into their wallet. (not sure if the importing
+part is a good idea yet, since it may bloat the wallet, incoming transactions can be hidden in the gui from the user though.)
+To register a CPID, a client makes a 2 of 2 multisig transaction with the beacon
+pubkey and immediately back to himself with the beacon private key. In this transaction
+he includes the boinchash tag. 
+The client then makes a second transaction with a 1 of 2 multisig. A network rule is then enforced, that no transaction from the Beacon Key may be included in a block.
+This concludes the registration process. The locktime is required to keep a miner from spending the transaction for himself, it should be combined with a check that hinders a miner spending the output before the 6 month period. Once the 6  months are over the miner mining the next block spends the transaction to himself and invalidates the beacon again. 
+To readvertise its CPID before its invalidation the client just goes through the whole process again, using the same pubkey
+as before, and thus invalidates the previous instance. As long as both are valid, an UTXO with 1 of 2 preceded by a spend to the beacon and back to oneself with the same pubkey, the CPID counts as registered. 
+Now comes the interesting part: To migrate a CPID to another wallet, the client spends its 1 of 2 multisig to his new wallet. The CPID is then marked as booked, until it is claimed, or erased again after a further 6 months. A CPID can only be claimed by the same procedure as above using the pubkey of the address to which the CPID was transfered to. 
+The implementation would be quite involved, but afterwards beacons would be completely decentralized and users could easily
+change their CPIDs from one wallet to another. For the transfer a button in the gui could be made that would clearly instruct the user what to do. 
+
 ## Kernel Note
 
 On [Nova-Coin wiki](/novacoin-project/novacoin/wiki/Kernel) is this note:
