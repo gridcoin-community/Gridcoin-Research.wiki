@@ -290,7 +290,7 @@ To register a CPID, a client makes a 2 of 2 multisig transaction with the beacon
 pubkey and immediately back to himself with the beacon private key. In this transaction
 he includes the boinchash tag. 
 
-The client then makes a second transaction with a 1 of 2 multisig. A network rule is then enforced, that no transaction from the Beacon Key may be included in a block.
+The client then makes a second transaction with a 1 of 2 multisig. A network rule is then enforced, that no transaction from the Beacon Key may be included in a block, if less than 6 months of blocktime have passed since the creation of the UTXO.
 
 This concludes the registration process. The locktime is required to keep a miner from spending the transaction for himself, it should be combined with a check that hinders a miner spending the output before the 6 month period. Once the 6  months are over the miner mining the next block spends the transaction to himself and invalidates the beacon again. 
 To readvertise its CPID before its invalidation the client just goes through the whole process again, using the same pubkey
