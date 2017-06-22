@@ -280,21 +280,18 @@ should be wisely chosen or even can be made calculated from difficulty etc.
 
 ## Beacons
 
-Currently the main problem with the beacons is that when a client moves its funds from one wallet to another he also needs to dump his private keys and reimport them to his new wallet. This is not safe, and a hassle for the user. Also beacons can be curently deleted by a single user, which is not optimal (RTM is still awesome for doing this though). It could be solved by the following scheme:
+Currently the main problem with the beacons is that when a client moves its funds from one wallet to another it also needs to dump its private keys and reimport them to its new wallet. This is not safe, and a hassle for the user. Also beacons are currently deleted by a single user, which is not optimal. It could be solved by the following scheme:
 
-A new beacon address is generated, with its private and public key hardcoded into 
-the wallet. Every client imports this key into their wallet. (not sure if the importing
-part is a good idea yet, since it may bloat the wallet, incoming transactions can be hidden in the gui from the user though.)
+A new beacon address is generated, with its private and public key hardcoded into the wallet. Every client imports this key into their wallet. (not sure if the importing part is a good idea yet, since it may bloat the wallet, incoming transactions can be hidden in the gui from the user though.)
 
-To register a CPID, a client makes a 2 of 2 multisig transaction with the beacon
-pubkey and immediately back to himself with the beacon private key. In this transaction
-he includes the boinchash tag. 
+To register a CPID, a client makes a transaction to the beacon address with the boinchash tag. The new UTXO on the beacon is claimed by the miner for himself, as a reward for accepting the beacon. 
 
 The client then makes a second transaction with a 1 of 2 multisig. A network rule is then enforced, that no transaction from the Beacon Key may be included in a block, if less than 6 months of blocktime have passed since the creation of the UTXO.
 
 This concludes the registration process. Once the 6  months are over the miner mining the next block spends the transaction to himself and invalidates the beacon again. 
+
 To readvertise its CPID before its invalidation the client just goes through the whole process again, using the same pubkey
-as before, and thus invalidates the previous registration instance. As long as both are valid, an UTXO with 1 of 2 preceded by a spend to the beacon and back to oneself with the same pubkey and 2 of 2, the CPID counts as registered. 
+as before, and thus invalidates the previous registration instance. As long as both are valid, an UTXO with 1 of 2 preceded by a spend to the beacon, the CPID counts as registered. 
 
 Now comes the interesting part: To migrate a CPID to another wallet, the client spends its 1 of 2 multisig to his new wallet. The CPID is then marked as booked, until it is claimed, or erased again after a further 6 months. A CPID can only be claimed by the same procedure as above using the pubkey of the address to which the CPID was transfered to. 
 
