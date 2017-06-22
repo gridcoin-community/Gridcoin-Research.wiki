@@ -280,7 +280,7 @@ should be wisely chosen or even can be made calculated from difficulty etc.
 
 ## Beacons
 
-Currently the main problem with the beacons is that when a client moves its funds from one wallet to another he also needs to dump his private keys and reimport them to his new wallet. This is not safe, and a hassle for the user. Also beacons can be curently deleted by a single awesome user, which is not optimal (RTM is still awesome for doing this though). It could be solved by the following scheme:
+Currently the main problem with the beacons is that when a client moves its funds from one wallet to another he also needs to dump his private keys and reimport them to his new wallet. This is not safe, and a hassle for the user. Also beacons can be curently deleted by a single user, which is not optimal (RTM is still awesome for doing this though). It could be solved by the following scheme:
 
 A new beacon address is generated, with its private and public key hardcoded into 
 the wallet. Every client imports this key into their wallet. (not sure if the importing
