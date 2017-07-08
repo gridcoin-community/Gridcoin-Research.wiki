@@ -298,6 +298,25 @@ Now comes the interesting part: To migrate a CPID to another wallet, the client 
 The implementation would be quite involved, but afterwards beacons would be completely decentralized and users could easily
 change their CPIDs from one wallet to another. For the transfer a button in the gui could be made that would clearly instruct the user what to do. 
 
+The timelock could also be implemented using BIP-65. The transaction script would then read:
+```javascript
+IF
+    <now + 3 months> CHECKLOCKTIMEVERIFY DROP
+    <User pubkey> CHECKSIGVERIFY
+ELSE
+    <Beacon pubkey> CHECKSIGVERIFY
+ENDIF
+```
+
+The user then hashes the script, encodes it as a P2SH address and sends it out. The user can redeem the beacon again with the following scriptSig: 
+```javascript 
+0 <User signature> 0
+```
+After 6 months have passed, a miner can also redeem the transaction output the user created with the following, thus eliminating the beacon again
+```
+0 <Beacon signature> 1
+```
+
 ## Kernel Note
 
 On [Nova-Coin wiki](/novacoin-project/novacoin/wiki/Kernel) is this note:
