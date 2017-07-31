@@ -1,6 +1,7 @@
 On this page I would like to collect, what does the Neural Network do. Please contribute if you can.
 
-The NN plays important role in research reward distribution. It runs only on Windows nodes. Source code is not available to my knowledge.
+The NN plays important role in research reward distribution. It runs only on Windows nodes. Source code is available
+in repository path [/contrib/Installer/boinc/boinc](/gridcoin/Gridcoin-Research/tree/master/contrib/Installer/boinc/boinc) it is in Visual Basic dotNet.
 
 Is it really a [Neural Network](http://en.wikipedia.org/wiki/Artificial_neural_network)? What type? Should the name be changed to prevent confusion?
 
@@ -12,7 +13,7 @@ First you send a beacon and then you wait to be included into NN. (verify)
 
 ## Data sources
 
-The block-chain: Project beacons and user beacons are loaded from the block-chain. User beacons last for 6 months. Project beacons are issued and signed by Rob (who else?). Are previous superblock data used? Are data shared across NN nodes?
+The block-chain: Project beacons and user beacons are loaded from the block-chain. User beacons last for 6 months. Project beacons are issued and signed by [Rob](/gridcoin) and [CustomMiner](/grctest). Previous superblock data are not used. Data is not shared among NN nodes, but a change is being prepared to allow sharing.
 
 Individual project exported stats: Downloaded as gzipped XML file from the project web via HTTP or HTTPS.
 Due to large size of the xml NN syncing is quite slow.
@@ -27,7 +28,7 @@ Project (url) | compressed | uncompressed | user count
 What follows are unpacked superblock contents of a superblock. Newlines and '--snip--'
 markers were added for easier viewing. The contents are stored inside a `hashboinc` field
 of first transaction. The block type is DPoR. We can see that the format is almost XML.
-XML DTD and root element were omitted to save space (guess).
+XML DTD and root element were omitted to (probably) save space.
 
 ```
 <AVERAGES>amicable numbers,94000,9414285.71;asteroids@home,12666.67,3495714.29;
@@ -101,6 +102,9 @@ For [[Tonemackay's proposal|DEV CPID Ownership#tonemackay-proposal]] on cpid ovn
 - [#121](../issues/121)
 - [#212](../issues/212)
 
+Each NN participant must download the stats data from project servers at least once per day.
+This places significant load on the project servers.
+
 ### proposal
 
 Put an integer d in superblock. All nodes whose d bits of hash of public key matches d bits of hash of the superblock download the stats from projects. Then node shares this data, signed with it's own key, with the network. Eventually NN nodes reach a consensus on what data is correct and someone puts it into next superblock along with information how many nodes provided correct and incorrect data and new d value. Value of d is modified so just enough nodes download the stats data.
@@ -117,3 +121,4 @@ Preferably rewrite to C++. Ravon opened [a Task](../issues/289) on it.
 
 [BullShark](/3ullShark) adapted the current NN code to dotNET core, which can run on Linux.
 The results are [in this repo](/3ullShark/Gridcoin-Research/tree/dotnetcore).
+
