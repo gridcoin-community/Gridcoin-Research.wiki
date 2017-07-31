@@ -81,19 +81,12 @@ Meaning of the two numbers was guessed by comparing values from output of RPC `e
 
 A Sybil attack could be diverted by publishing the hash as part of a transaction. The transaction value could be balanced in a way to make an attack unfeasible. For example limitOfAttainablePORGRC/numberOfBeacons.
 
-### Proposal to RAC calculation
+## RAC calculation considerations
 
 When a project is offline or does not update it's exported stats, NN keeps using
 the old values of User and Team RAC. This results in 
 free mag if the project is actually down or wrong mag if only the
 stats are wrong.
-
-I propose that NN should compute user magnitude based on difference in user
-total credit. There are multiple ways to do it, (todo).
-
-(Todo description)
-
-For [[Tonemackay's proposal|DEV CPID Ownership#tonemackay-proposal]] on cpid ovnership the format must be changed anyway because it uses user IDs rather then CPIDs.
 
 ## Scalability Considerations
 
@@ -102,23 +95,23 @@ For [[Tonemackay's proposal|DEV CPID Ownership#tonemackay-proposal]] on cpid ovn
 - [#121](../issues/121)
 - [#212](../issues/212)
 
-Each NN participant must download the stats data from project servers at least once per day.
-This places significant load on the project servers.
+Currently neural network (NN) is implemented only for Windows wallets. All
+NN nodes regularly download user statistics from project servers. This is
+not problem yet, but may place too large load on the servers when NN
+is installed on more nodes or more people join the network.
 
-### proposal
+There was some discussion in issue [#212](https://github.com/gridcoin/Gridcoin-Research/issues/212)
+on how to scale the data gathering
+phase back. I believe that NN should run only on subset of active nodes and
+this subset should be determined fair and dynamic.
+The other alternative is to have trusted nodes, voted by community or selected by admin.
 
-Put an integer d in superblock. All nodes whose d bits of hash of public key matches d bits of hash of the superblock download the stats from projects. Then node shares this data, signed with it's own key, with the network. Eventually NN nodes reach a consensus on what data is correct and someone puts it into next superblock along with information how many nodes provided correct and incorrect data and new d value. Value of d is modified so just enough nodes download the stats data.
-
-Nodes choose their key-pairs by random then hash of public key is (practically) uniform value. Matching first d bits (or last, doesn't matter) selects a random subset from all the nodes. We can apply additional restrictions (minimal weight/magnitude). The average size of this selected subset is n*2^-d (where n is count of online nodes passing restrictions).
-
-If the superblock hash is somehow biased (like in PoW coins, begins with zeros), we can use hash as prng like so: Put m0 in superblock and assign m1=hash(m0). Then use m1 as "hash of the superblock" in first paragraph. Include m1 in next superblock.
-
-Keypair from the beacon could be reused as keypair in first paragraph with added bonus that only researchers would be allowed to provide NN data.
+(old TomasBrod proposal removed)
 
 ## Porting to Linux
 
 Preferably rewrite to C++. Ravon opened [a Task](../issues/289) on it.
 
-[BullShark](/3ullShark) adapted the current NN code to dotNET core, which can run on Linux.
+[BullShark](/3ullShark) adapted the current NN code to dotNET core,
+which is cross platform.
 The results are [in this repo](/3ullShark/Gridcoin-Research/tree/dotnetcore).
-
