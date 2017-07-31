@@ -129,6 +129,10 @@ three periods: registration, consensus and staking. The whole process
 including the stats block production is separate for each project.
 This is to prevent one misbehaving project to delay consensus.
 
+Note that I intentionally don't talk about the actual contents of
+the stats data. It may be magnitude or credit delta, total credits,
+rac or something else.
+
 ### Registration
 
 Nodes that wish to participate must stake a standard PoS block
