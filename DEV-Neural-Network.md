@@ -114,7 +114,8 @@ Preferably rewrite to C++. Ravon opened [a Task](../issues/289) on it.
 
 [BullShark](/3ullShark) adapted the current NN code to dotNET core,
 which is cross platform.
-The results are [in this repo](/3ullShark/Gridcoin-Research/tree/dotnetcore).
+The results are [in this repo](/3ullShark/Gridcoin-Research/tree/dotnetcore)
+and also [this wiki page](VB.NET-Neural-Network-Implementation-Details-to-Help-Porting-to-C)
 
 ## Dynamic Withess Participation  proposal (TomasBrod)
 
