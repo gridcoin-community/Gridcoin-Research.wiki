@@ -31,15 +31,15 @@ AddContract(
 );
 ```
 
-## TomasBrod proposal
-
-### Ownership Proof
-
 External _cpid_ is The CPID we all know and is formed by server according to formula below. Internal _cross_project_id_ is randomly assigned by server, but can be changed by client as part of standard boinc cpid merging procedure.
 
 ```
 external_cpid := MD5( hex( cross_project_id ) + email_address )
 ```
+
+## TomasBrod proposal (flawed)
+
+### Ownership Proof
 
 So Gridcoin can **replace** _cross_project_id_ with hash of user public key and send it to Boinc client. On next project update, servers use this _cross_project_id_ to generate _external_cpid_. Gridcoin network can verify _external_cpid_ using the formula below.
 To prevent this process from repeating every 6 months, beacon keys should be generated only once. And stored in the wallet as other secret keys and not in the config.
@@ -52,30 +52,7 @@ external_cpid == MD5( hex( SHA256/128( beacon_pubkey )) + email_address )
 If user has other hosts attached, they may undo our trick because the oldest _cross_project_id_ has authority. So users must detach all other hosts and re-attach them after the process is done.
 
 And I looks like I forgot that the email is not supposed to be public. In order to verify the CPID, user email address must be stored in the blockchain. This is a flaw in my proposal.
-
-### Transition
-
-Changing CPID will naturally break user stats just like a split cpid. On the other hand, staseb.fr allows you to merge cpids and boincstats should show your total credit correctly. User balance wont be affected, only the owed amount. A solution could be to make the change mandatory after majority of owed research reward is paid out. Or we can support cpid merging in gridcoin as described below.
-
-User sends beacon in the **new format** signed by both the old and new beacon keys while the old one is still active. The new beacon includes reference to old cpid and requires cpid to be derived in a way described in my previous message. User then starts mining with the new cpid signed by new beacon keys. The network internally merges RAC, Mag and Owed until the old beacon expires.
-
-As a side effect the network will preserve owed amount when user changes his email or other unfortunate event happens that cause his cpid to be changed.
-
-### Roadmap
-
-Up to the point 8 all changes must be restricted to testnet. Then new blocks will be accepted into the production network, but not yet generated automatically. This gives a window to update. Then a leisure will enable then changes for regular users too.
-
-1. Initiate peer review of the algorithm
-2. Manually **test** if cpid can be changed as described
-3. Design the new beacon format
-4. Integrate new bacon semantics into NN code
-   - Wait for [[NN to be ported to C++|DEV-Neural-Network]]?
-5. Implement block verify for new beacon and PoR stake blocks
-6. Modify the staking code if necessary
-7. Implement command to send beacon it the new format
-8. Test the above in **testnet** then release mandatory update
-9. Implement boinc cpid changing and automatic sending of new beacons
-10. Test everything again and release leisure
+As this proposal is flawed, I deleted transition and road-map sections.
 
 ## ToneMackay proposal
 
@@ -103,3 +80,42 @@ When to verify the association without overloading the servers?
   * is verified only once, can be exploited
 
 Ideally, if we were able to push changes to the exported stats we could get our own stats file created which simply contained CPID:PublicKey:RAC (reducing amount of data downloaded). With new exported stats we could also push for an alternative data format such as JSON.
+
+## [TheCharlatan](/TheCharlatan)'s proposal
+
+Currently the main problem with the beacons is that when a client moves its funds from one wallet to another it also needs to dump its private keys and reimport them to its new wallet. This is not safe, and a hassle for the user. Also beacons are currently deleted by a single user, which is not optimal. It could be solved by the following scheme:
+
+A new beacon address is generated, with its private and public key hardcoded into the wallet. Every client imports this key into their wallet. (not sure if the importing part is a good idea yet, since it may bloat the wallet, incoming transactions can be hidden in the gui from the user though.)
+
+To register a CPID, a client makes a transaction to the beacon address with the boinchash tag. The new UTXO on the beacon is claimed by the miner for himself, as a reward for accepting the beacon. 
+
+The client then makes a second transaction with a 1 of 2 multisig. A network rule is then enforced, that no transaction from the Beacon Key may be included in a block, if less than 6 months of blocktime have passed since the creation of the UTXO.
+
+This concludes the registration process. Once the 6  months are over the miner mining the next block spends the transaction to himself and invalidates the beacon again. 
+
+To readvertise its CPID before its invalidation the client just goes through the whole process again, using the same pubkey
+as before, and thus invalidates the previous registration instance. As long as both are valid, an UTXO with 1 of 2 preceded by a spend to the beacon, the CPID counts as registered. 
+
+Now comes the interesting part: To migrate a CPID to another wallet, the client spends its 1 of 2 multisig to his new wallet. The CPID is then marked as booked, until it is claimed, or erased again after a further 6 months. A CPID can only be claimed by the same procedure as above using the pubkey of the address to which the CPID was transfered to. 
+
+The implementation would be quite involved, but afterwards beacons would be completely decentralized and users could easily
+change their CPIDs from one wallet to another. For the transfer a button in the gui could be made that would clearly instruct the user what to do. 
+
+The timelock could also be implemented using BIP-65. The transaction script would then read:
+```javascript
+IF
+    <now + 3 months> CHECKLOCKTIMEVERIFY DROP
+    <User pubkey> CHECKSIGVERIFY
+ELSE
+    <Beacon pubkey> CHECKSIGVERIFY
+ENDIF
+```
+
+The user then hashes the script, encodes it as a P2SH address and sends it out. The user can redeem the beacon again with the following scriptSig: 
+```javascript 
+0 <User signature> 0
+```
+After 6 months have passed, a miner can also redeem the transaction output the user created with the following, thus eliminating the beacon again
+```
+0 <Beacon signature> 1
+```
