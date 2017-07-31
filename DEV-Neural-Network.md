@@ -115,3 +115,5 @@ Keypair from the beacon could be reused as keypair in first paragraph with added
 
 Preferably rewrite to C++. Ravon opened [a Task](../issues/289) on it.
 
+[BullShark](/3ullShark) adapted the current NN code to dotNET core, which can run on Linux.
+The results are [in this repo](/3ullShark/Gridcoin-Research/tree/dotnetcore).
