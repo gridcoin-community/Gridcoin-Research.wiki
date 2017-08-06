@@ -52,4 +52,17 @@ Before [range-based for loops](http://en.cppreference.com/w/cpp/language/range-f
 **Rationale:** Increased readability and decreased build times due to removal of an expensive boost header.
 
 **Note:** In order to do reverse iteration a reversion adapter has to be used.
- 
+
+# Long iterator constructs #
+C++11 introduced the [auto keyword](http://en.cppreference.com/w/cpp/language/auto) which automatically deduces a variable type so long constructs can be avoided.
+
+**Change**
+```
+- for(map<string,StructCPID>::iterator ii=mvCPIDs.begin(); ii!=mvCPIDs.end(); ++ii)
++ for(auto ii=mvCPIDs.begin(); ii!=mvCPIDs.end(); ++ii)
+
+// Or better
+for(const auto& cpid : mvCPIDs)
+```
+
+**Rationale:** Greatly improved readability.
