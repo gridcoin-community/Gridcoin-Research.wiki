@@ -5,26 +5,18 @@ This document is intended as a guide for things to change when doing other Gridc
 # Unnecessary double conversions #
 In C++ the result of an operation is converted to double if either side is a double, so there is rarely a need to do any manual conversions.
 
-**Replace this**
+**Change**
 ```
-dPriority += (double)nValueIn * nConf;
-```
-
-**with this**
-```
-dPriority += nValueIn * nConf;
+- dPriority += (double)nValueIn * nConf;
++ dPriority += nValueIn * nConf;
 ```
 
 Additionally there are a lot of places where an integer is printed as a double.
 
-**Replace this**
+**Change**
 ```
-printf("Tx Size for %s  %f",tx.GetHash().GetHex().c_str(),(double)nTxSize);
-```
-
-**with this**
-```
-printf("Tx Size for %s  %i", tx.GetHash().GetHex().c_str(), nTxSize);
+- printf("Tx Size for %s  %f",tx.GetHash().GetHex().c_str(),(double)nTxSize);
++ printf("Tx Size for %s  %i", tx.GetHash().GetHex().c_str(), nTxSize);
 ```
 
 **Rationale:** It increases readability.
