@@ -15,8 +15,8 @@ dPriority += (double)nValueIn * nConf;
 dPriority += nValueIn * nConf;
 ```
 
-
 Additionally there are a lot of places where an integer is printed as a double.
+
 **Replace this**
 ```
 printf("Tx Size for %s  %f",tx.GetHash().GetHex().c_str(),(double)nTxSize);
