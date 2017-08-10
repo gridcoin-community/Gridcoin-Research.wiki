@@ -38,7 +38,7 @@ information from StakeMiner.
   They might still get rejected by network. Too many locally rejected blocks
   usually mean a problem. But v7 blocks usually are rejected for reward too low.
 
-* `InterestPending` CRC real;
+* `InterestPending` GRC real;
   Sum of interest currently owed on all UTXOs.
   When you stake, you usually get only part of this.
   When you send coins, the interest is destroyed.
