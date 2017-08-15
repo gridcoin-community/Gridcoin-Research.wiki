@@ -9,7 +9,7 @@ You need more help? Visit our
 
 Stats and block explorer:
 [1 EU](https://gridcoinstats.eu/),
-[2 corp](http://www.gridresearchcorp.com/gridcoin/),
+[2 Nuad](https://www.nuad.de/),
 [3 Asia](http://explorer.gridcoin.asia/).
 
 Groups:
