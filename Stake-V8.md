@@ -4,7 +4,7 @@ Gridcoin PoS kernel v8
 Author: [Tomáš Brada][brod].
 With credits to the PeerCoin and BlackCoin developers.
 
-[brod](https://github.com/tomasbrod)
+  [brod]: https://github.com/tomasbrod
 
 This document describes internals, effects and design decisions of Gridcoin PoS
 kernel *stakev8*. This V8 kernel will be used in blocks version 8 and replaces
