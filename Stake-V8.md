@@ -46,7 +46,7 @@ What changed in stake kernel and why:
 * Explicitly mask timestamps with STAKE_TIMESTAMP_MASK
   - just to be sure
   - mask was enforced elsewhere in prior version
-* removed por_nonde
+* removed por_nonce
   - iterable nonce
 * added Stake Modifier
   - prevent precomputation
