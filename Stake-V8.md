@@ -85,6 +85,81 @@ Stake kernel is composed out of the following items:
 
 ### Precomputation
 
+## Comments from the PR
+
+I would like to fix the issue with 1) unchecked rsaweight, 2) magnitude
+weight multiplication issue and 3) proof of work nonce being included in
+pos kernel making this effectively a pow consensus coin.
+
+I think I fixed the above issues by introducing a new stake kernel and
+bumping the block version to 8. I named this new kernel "V8 kernel".
+This new kernel does not consider rsa and magnitude weight for security
+reasons. Does not include nonce but include the Stake Modifier. See some
+recent github issues and wiki for explanation why rsa/mag weight is
+dangerous.
+
+Plug proof-of-work exploit.
+Stake modifier is included without much understanding. Without the
+modifier, attacker can create transactions which output will stake at
+desired time. In other words attacker can check wheter transactionoutput
+will stake in the future and create transactions accordingly. Thus
+including modifier, even not completly researched, increases security.
+
+* Edit: I now understand how SatakeModifier works and think it is secure.
+* Note: Rsa or Magnitude weight not included due to multiplication issue.
+* Note: Payment age and magnitude restrictions not included as they are
+  not important in my view and are too restrictive for honest users.
+
+Vehemently rejected, locally generated, v7 blocks are expected as I didn't implement all of the checks in Miner and instead relying on main block checking. This should happen much less with higher difficulty.
+
+Interest is encoded on only 2 decimal places in boincblock (in v7 blocks) and 0.0051 is rounded up to 0.01, that is why we can't stake less or equal to 0.005 interest even thought mint limiter is only 0.000010 (depends on diff). Interesting. The rounding is also applied when deserializing. So just increasing places won't work. Forking change necessary. Edit: This was fixed in block version v8 by increasing decimal places.
+
+Side note: you can force it to re-process all blocks with new rules as if received, by renaming blk0001.dat to bootstrap.dat and deleting txleveldb folder. This process still takes time, but is faster than re-download.
+
+If you want to test, delete txleveldb, rename blk0001.dat to bootstrap.dat, set your wallet nick-name and add the usual node. There is no superblock on that fork, to stake you must switch to investor mode. The node nick name (-org= option) is to identify the staker for easier debugging. Set it to something like your github nick and unique suffix for each node.
+
+### Test reports, fraction of blocks staked by nodes.
+
+First test, two nodes with roughly same balance:
+```
+{
+  "general" : {
+  "blocks" : 1001,
+  "first_height" : 288160,
+  "last_height" : 289160,
+  "time_span_hour" : 28.26666667
+ },
+ "orgs" : {
+  "TomasBrod.Mg.A" : 0.41458541,
+  "TomasBrod.Mg.C" : 0.39360639,
+  "" : 0.19180819
+}}
+```
+Node MgA got some research rewards that increased it's balance. I guess 41.5% to 39.4% is close enough and within the error margin.
+
+Second test, 3 nodes, MgA with 59kGRC, MgC with 20k and MgD with 10k.
+```
+{ "general" : {
+  "blocks" : 532,
+  "first_height" : 290100,
+  "last_height" : 290631,
+  "time_span_hour" : 14.16000000
+ },
+ "orgs" : {
+  "TomasBrod.Mg.A" : 0.69548872,
+  "TomasBrod.MgC$20k" : 0.21052632,
+  "TomasBrod.MgD$10k" : 0.09398496
+}}
+```
+
+Here the error is sightly higher I am not sure what is the cause but I guess it is still acceptable.
+The percentages are supposed to be 66%, 22% and 11%.
+
+The average block spacing over the entire testing fork  was 98.8 seconds.
+There were on average 874.4 blocks per day, which is little lower than the 1k bpd target.
+
+You can come and test yourself @denravonska and @Foggyx420. But I guess this is good enough.
+
 ## See also
 
 Blackcoin wiki
