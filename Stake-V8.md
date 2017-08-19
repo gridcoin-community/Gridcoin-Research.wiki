@@ -51,10 +51,6 @@ What changed in stake kernel and why:
 * added Stake Modifier
   - prevent precomputation
 
-
-    ss << RSA_WEIGHT << CoinBlock.nTime << CoinTx.nTime << CoinTx.GetHash() << CoinTxN << nTimeTx <<  por_nonce;
-
-
 ## New Components
 
 Stake weight of *Mature Unspent Transaction Output* (MUTXO) is a linear
