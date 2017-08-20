@@ -31,6 +31,13 @@ is compared to the current difficulty target. Both proof hash and target are (bi
 numbers. The kernel forms a valid proof only if the proof hash is less than
 the difficulty target.
 
+The idea of PoS is that you can't just iterate over some nonce trying endlessly,
+burning your cpu/gpu/asic power, until you find a valid kernel. I PoS, you can
+only try using different coins you have and the current time.
+
+You can view it like a lottery. Buying tickets for PoW equals to using more
+cpu/gpu/asic computing power. Tickets for PoS are the coins you own.
+
 ## Change list
 
 What changed in stake weight calculation and why:
