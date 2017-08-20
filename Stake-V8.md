@@ -170,8 +170,14 @@ There were on average 874.4 blocks per day, which is little lower than the 1k bp
 
 You can come and test yourself @denravonska and @Foggyx420. But I guess this is good enough.
 
+The RSA PPD values are no longer used to calculate rewards. Yes, i would like to rename the field, but I don't know good name for it. I am for separate page with more details that is good idea. We need to decide what info to be displayed on overview. And I am not skilled with gui.
+
 ### post list
 
+https://github.com/gridcoin/Gridcoin-Research/issues/345
+https://github.com/gridcoin/Gridcoin-Research/issues/332
+https://github.com/gridcoin/Gridcoin-Research/issues/313
+https://github.com/gridcoin/Gridcoin-Research/issues/307#issuecomment-302317144
 
 
 ## See also
