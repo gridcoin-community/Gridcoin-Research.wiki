@@ -58,6 +58,13 @@ What changed in stake kernel and why:
 * added Stake Modifier
   - prevent precomputation
 
+Other changes set to take effect with block version 8:
+
+* Increased decimal places for encoding interest and boinc reward into
+  boincHash. This allows staking blocks with reward less or equal to 0.005
+  if the mintLimiter allows it. In testnet mintLimiter is close to zero,
+  in prod it is currently about 2.5 (changes with difficulty).
+
 ## New Components
 
 Stake weight of *Mature Unspent Transaction Output* (MUTXO) is a linear
@@ -162,6 +169,10 @@ The average block spacing over the entire testing fork  was 98.8 seconds.
 There were on average 874.4 blocks per day, which is little lower than the 1k bpd target.
 
 You can come and test yourself @denravonska and @Foggyx420. But I guess this is good enough.
+
+### post list
+
+
 
 ## See also
 
