@@ -89,13 +89,80 @@ Stake kernel is composed out of the following items:
 
 ### Total defeat of PoS purpose
 
+Originally reported in issue [#345](/gridcoin/Gridcoin-Research/issues/345).
+
+A proof-of-work nonce is included in the current stake kernel
+degrading the consensus algorithm to Proof of Work. I don't know how
+to stress this enough. Gridcoin currently is and will be until v8
+takes over *a Proof of Work coin*.
+
+RSA_WEIGHT could prehaps be used as a nonce too.
+
+* Block `nNonce` no longer contributes to stake kernel.
+* RSA_WEIGHT no nonger contributes to the stake kernel.
+
 ### Multiplication issue
+
+Also reported in issue [#332](/gridcoin/Gridcoin-Research/issues/332).
+
+In v7 blocks there is a boost to your stake weight
+called `RSA_WEIGHT`.
+This boost consists of
+your current magnitude as GRC
+and, if you qualify as a newbie,
+an additional newbie boost of 100000 GRC.
+`RSA_WEIGHT:=block.RSAWeight+block.Magnitude`
+
+
+All non-reserved mature UTXOs are used for staking in one miner run.
+And the weight bonus is added every time.
+For each UTXO `RSA_WEIGHT` bonus is added. FOR EACH.
+Wallet weight is sum of all UTXO weights.
+`SUM(something)+constant =/= SUM(something+constant)`.
+
+Thus the stakeweight boost from magnitude and newbie
+is multiplied by the amount of UTXOs you have,
+which is wrong.
+So splitting coins into multiple UTXOs does help you stake more.
+
+* Magnitude no longer contributes to stake weight.
+
+However we should work towards adding a new minting mechanism based
+on research-age. To give crunchers with low balance some chance.
+Something like staking with beacon keys weighted by research-age
+instead of coins. And only allow research-age block after,
+say 10 normal coin-stake blocks.
 
 ### Unchecked newbie weight bonus
 
+Originally reported in issue [#345](/gridcoin/Gridcoin-Research/issues/345).
+
+RSAWeight field (stored in boincHash in coinbase) is currently used to
+give new users boost in stake weight.
+However it is not verified that it is indeed a new user. By modifying the
+source code attacker could hugely increase his weight and stake multiple
+times a day. Only the MintLimiter prevents him from creating even more blocks.
+
+* RSAWeight no longer contributes to stake weight.
+* The magnitude exploit also mentioned in the issue, was fixed shortly
+  after by Rob.
+
 ### Precomputation
 
+V3 kernel does not include the Stake Modifier.
+Without the modifier, attacker can create transactions which
+output will stake at desired time. In other words attacker can
+check whether a transaction output will stake in the future
+and create transactions specially to stake once they mature.
+
+* Stake Modifier now contributes to the stake kernel.
+
+## Tips and Tricks
+
 ## Comments from the PR
+
+Note: what follows is just an information store. It should/will be
+reworded and moved in the respective section up.
 
 I would like to fix the issue with 1) unchecked rsaweight, 2) magnitude
 weight multiplication issue and 3) proof of work nonce being included in
@@ -171,6 +238,9 @@ There were on average 874.4 blocks per day, which is little lower than the 1k bp
 You can come and test yourself @denravonska and @Foggyx420. But I guess this is good enough.
 
 The RSA PPD values are no longer used to calculate rewards. Yes, i would like to rename the field, but I don't know good name for it. I am for separate page with more details that is good idea. We need to decide what info to be displayed on overview. And I am not skilled with gui.
+
+
+There are other reasons for splitting your coins. I was kind of looking at how fast can you stake a block. But once you staked, your coins need to mature again and are not available for staking or spending for a certain amount of time. So if you want to stake regularly or want to stake as many blocks as possible in a certain amount of time it might be better to split your coins.
 
 ### post list
 
