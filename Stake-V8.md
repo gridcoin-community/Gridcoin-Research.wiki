@@ -32,7 +32,7 @@ numbers. The kernel forms a valid proof only if the proof hash is less than
 the difficulty target.
 
 The idea of PoS is that you can't just iterate over some nonce trying endlessly,
-burning your cpu/gpu/asic power, until you find a valid kernel. I PoS, you can
+burning your cpu/gpu/asic power, until you find a valid kernel. In PoS, you can
 only try using different coins you have and the current time.
 
 You can view it like a lottery. Buying tickets for PoW equals to using more
@@ -68,7 +68,7 @@ Other changes set to take effect with block version 8:
 ## New Components
 
 Stake weight of *Mature Unspent Transaction Output* (MUTXO) is a linear
-function of only it's value.
+function of only its value.
 
 Stake kernel is composed out of the following items:
 
@@ -96,7 +96,7 @@ degrading the consensus algorithm to Proof of Work. I don't know how
 to stress this enough. Gridcoin currently is and will be until v8
 takes over *a Proof of Work coin*.
 
-RSA_WEIGHT could prehaps be used as a nonce too.
+RSA_WEIGHT could perhaps be used as a nonce too.
 
 * Block `nNonce` no longer contributes to stake kernel.
 * RSA_WEIGHT no nonger contributes to the stake kernel.
