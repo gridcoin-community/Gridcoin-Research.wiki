@@ -159,6 +159,18 @@ and create transactions specially to stake once they mature.
 
 ## Tips and Tricks
 
+* The first ever V8 block may be difficult to stake. It can take
+  even 10x more time than block before (30min). For the transition
+  it would be better if some whales lock their wallets 15 blocks
+  in advance and unlock them for the transition block.
+
+* If you have such high balance that you are limited in staking
+  by that 16 hours coin maturity requirement, then split your coins
+  to stake more often.
+* On the other hand, if you stake (mint a block! more than once
+  in 16 hours, you can combine your coins to stake less often by
+  sending all balance at once to yourself.
+
 ## Comments from the PR
 
 Note: what follows is just an information store. It should/will be
