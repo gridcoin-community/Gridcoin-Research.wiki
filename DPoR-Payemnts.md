@@ -27,8 +27,57 @@ securing the block chain.
 The idea is to pay all boinc reward in superblock.
 Or provide means of claiming the reward promised in superblock.
 
-*Authors (Rob/Ravon?) please complete this section.
+> quezacoatl: There is the idea to generate all POR
+> payments in superblocks so miners do not need to stake
+> to receive POR anymore. POS is then only used for
+> network security while the "NN2.0" takes care of the
+> research payments.
+
+*Authors (Rob/Ravon?) please complete this section.*
+
+## Beacon Minting
+
+> I have a foggy idea for minting blocks using your owed
+> boinc reward as weight and the beacon keys as kernel
+> instead of coins. This special mint will be allowed
+> only like 10 blocks from each for security.
+
+I propose that in addition to coins keys, one can mint
+with the beacon keys with different difficulty and
+research based weight. The kernel is in the formula
+below, but we need to talk about weight and
+difficulty computation more.
+
+```
+ProofHash = H( BeaconPubKey + StakeModifier + nTimeTx );
+```
+
+Weight for this kind of stake can depend on the owed amount
+or current magnitude or some combination of both.
+This is yet to be decided.
+
+One CPID/beacon is allowed to mint only if
+the last reward (either via standard PoS or this beacon mint)
+was more than x (1200) blocks ago.
+
+Difficulty is computed using the standard mechanism.
+The target block time for beacon mint
+is set to x (12) minutes. But there must be at
+least 4 standard PoS blocks in between.
+
+Rewards to a CPID is tracked the same way for both PoS and
+this mint. What is rewarded in this new block is not in
+standard PoS blocks. Established miners are expected to
+have high balance and thus get all reward in PoS.
 
 ## See also
 
 https://github.com/Erkan-Yilmaz/GRC/issues/42
+
+
+Ability to mint multiple consecutive block by same entity
+weakens the network resistance to double spend attacks.
+The main problem of using any kind of age (coinage or reward=magnitude\*days)
+is that one can create many accounts with small initial
+weight than go offline to acquire more weight by age and
+then come back and stake them all.
