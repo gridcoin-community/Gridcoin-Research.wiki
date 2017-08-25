@@ -22,6 +22,13 @@ We must work towards both shortening the time miners
 must wait to get a reward and restoring their share in
 securing the block chain.
 
+## Superblock payment
+
+The idea is to pay all boinc reward in superblock.
+Or provide means of claiming the reward promised in superblock.
+
+*Authors (Rob/Ravon?) please complete this section.
+
 ## See also
 
 https://github.com/Erkan-Yilmaz/GRC/issues/42
