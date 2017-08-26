@@ -123,8 +123,10 @@ After 6 months have passed, a miner can also redeem the transaction output the u
 Secure Account Association proposal (TomasBrod)
 -------------------------
 
-This proposal extends the Dynamic Witness Participation
-proposal to also process ownership of CPIDs.
+This proposal extends the
+[Dynamic Witness Participation
+proposal](/gridcoin/Gridcoin-Research/wiki/DEV-Neural-Network#dynamic-withess-participation--proposal-tomasbrod)
+to also process ownership of CPIDs.
 
 Users wishing to associate (boinc) project account to
 his reward key will follow this procedure:
