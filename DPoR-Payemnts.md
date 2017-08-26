@@ -67,7 +67,10 @@ have high balance and thus get all reward in PoS.
 
 ## Refined Kernel v3
 
-The fundamental issue with kernel v3 is that the magnitude boost is applied to all UTXOs. A simple solution to this problem would be to simply spread the RSA_weight (the magnitude dependant boost) over all the UTXOs. This is as easy as applying a weight proportional to magnitude/number_of_UTXOs. The problem with this approach is that the validator does not know the number of UTXOs in the wallet that staked the block. 
+The fundamental issue with kernel v3 is that the magnitude boost is applied to all UTXOs. A simple solution to this problem would be to simply spread the RSA_weight (the magnitude dependant boost) over all the UTXOs. This is as easy as applying a weight proportional to magnitude/number_of_UTXOs. 
+
+The problem with this approach is that the validator does not know the number of UTXOs in the wallet that staked the block. 
+
 A way around this might be to allow the magnitude boost only for UTXOS that are linked to the gridcoin address that sent the beacon. That way the validator could look up the number of UTXOs of the address. Blocks are rejected if the number of UTXOs linked with that address is wrong or the magnitude boost is applied to a UTXO of a different address.
 
 The magnitude weight would work like an additional balance equally devided to all UTXOs of the beacon address.
