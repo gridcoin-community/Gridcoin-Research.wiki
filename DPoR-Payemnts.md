@@ -73,7 +73,7 @@ The problem with this approach is that the validator does not know the number of
 
 A way around this might be to allow the magnitude boost only for UTXOS that are linked to the gridcoin address that sent the beacon. That way the validator could look up the number of UTXOs of the address. Blocks are rejected if the number of UTXOs linked with that address is wrong or the magnitude boost is applied to a UTXO of a different address.
 
-The magnitude weight would work like an additional balance equally devided to all UTXOs of the beacon address.
+The magnitude weight would work like an additional balance equally divided amongst all UTXOs of the beacon address.
 
 ## See also
 
