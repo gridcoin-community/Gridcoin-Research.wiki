@@ -171,6 +171,9 @@ reason must be ordered by descending burn amount then
 ascending account ID. Requests that don't fit should
 be dropped.
 
+The Burn amount can be added to reward for producing
+or voting for this Stats block.
+
 Once the registration is confirmed, the key string
 can be removed from the project page.
 
