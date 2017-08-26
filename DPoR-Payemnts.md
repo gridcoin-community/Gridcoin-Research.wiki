@@ -37,11 +37,6 @@ Or provide means of claiming the reward promised in superblock.
 
 ## Beacon Minting
 
-> I have a foggy idea for minting blocks using your owed
-> boinc reward as weight and the beacon keys as kernel
-> instead of coins. This special mint will be allowed
-> only like 10 blocks from each for security.
-
 I propose that in addition to coins keys, one can mint
 with the beacon keys with different difficulty and
 research based weight. The kernel is in the formula
@@ -56,9 +51,9 @@ Weight for this kind of stake can depend on the owed amount
 or current magnitude or some combination of both.
 This is yet to be decided.
 
-One CPID/beacon is allowed to mint only if
+Single CPID/beacon is allowed to mint only if
 the last reward (either via standard PoS or this beacon mint)
-was more than x (1200) blocks ago.
+to that CPID was more than x (30) hours ago.
 
 Difficulty is computed using the standard mechanism.
 The target block time for beacon mint
