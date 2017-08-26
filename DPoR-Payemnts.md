@@ -3,6 +3,9 @@ Question:
 How and when to pay BOINCers their Rewards.
 For discussion, please use [this issue](/gridcoin/Gridcoin-Research/issues/341).
 
+Once this document is good enough, we can have a
+poll for which proposal to implement.
+
 ## Current situation
 
 When a block is minted the accrued boinc reward is paid
