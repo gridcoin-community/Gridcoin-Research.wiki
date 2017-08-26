@@ -119,3 +119,61 @@ After 6 months have passed, a miner can also redeem the transaction output the u
 ```
 0 <Beacon signature> 1
 ```
+
+Secure Account Association proposal (TomasBrod)
+-------------------------
+
+This proposal extends the Dynamic Witness Participation
+proposal to also process ownership of CPIDs.
+
+Users wishing to associate (boinc) project account to
+his reward key will follow this procedure:
+
+1. Generate Gridcoin reward key in the wallet
+2. Add Gridcoin public key to his account on the boinc project 
+3. Send an association request transaction
+4. Wait for confirmation by NN Witness
+
+The key string can be added to existing field on the
+boinc account. No modification to boinc server necessary.
+Fields that can contain the key are:
+
+ * User name
+ * website url
+ * profile
+ * custom field
+
+The association request transaction is sent to
+pre-determined burn address with appropriate 
+burn amount and the following data:
+
+ * Reward public key
+ * project name
+ * Account ID
+ * Cross Project ID
+
+The ARTx should be included in block as any normal
+transaction.
+
+NN Witness will load all pending ARTxes and proceed
+to verify that the user profile on the selected
+project really contains the expected reward key in one
+of the allowed fields. If all is in order, it then
+includes this information in the stats block
+(superblock).
+
+Requests that are already confirmed or are too old
+must be ignored. There can be only limited number of
+account associations in stats block and for consensus
+reason must be ordered by descending burn amount then
+ascending account ID. Requests that don't fit should
+be dropped.
+
+Once the registration is confirmed, the key string
+can be removed from the project page.
+
+This proposal is agnostic to CPIDs or Account IDs.
+If CPIDs are still used, this registration can be done
+for any one of whitelisted projects with the same CPID.
+If account IDs are used, it must be done for each
+project separately (key should be the same).
