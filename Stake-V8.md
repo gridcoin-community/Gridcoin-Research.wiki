@@ -1,7 +1,7 @@
 Gridcoin PoS kernel v8
 =============================
 
-Author: [Tomáš Brada][brod].
+Author: [TomasBrod][brod].
 With credits to the PeerCoin and BlackCoin developers.
 
   [brod]: https://github.com/tomasbrod
