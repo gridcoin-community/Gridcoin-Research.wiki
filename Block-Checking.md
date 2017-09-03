@@ -12,7 +12,7 @@ are done when attaching a block to the current best chain.
   CheckBlock is not the right function to perform context-sensitive
   checks. Eg validating research reward requires reading blocks from
   the current best chain (previous stake of this cpid) and the
-  current cuperblock.
+  current superblock.
   In CheckBlock, the previous block might not be accepted in main
   chain, the transactions are inaccurate, wrong superblocks loaded,
   cpid data is inaccurate.
