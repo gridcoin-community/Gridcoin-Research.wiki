@@ -23,7 +23,7 @@ compensation for less rich BOINCers is already being designed.
 To create a next block in chain, miner must find a valid proof of *something*
 for it. Gridcoin is a PoS coin so the permission to create a next block is
 derived from the coins they own. There is also PoW, where the permission is
-derived from useless computation work the miner has to do.
+derived from useless computation work the miner has to do. (Tomas is talking here about PoW as in asic mining, ... DPoR is not useless)
 
 First a data string (called kernel) is formed from the kernel components,
 then the kernel is hashed to obtain a proof hash, and then this proof hash
