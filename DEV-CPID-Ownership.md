@@ -182,3 +182,28 @@ If CPIDs are still used, this registration can be done
 for any one of whitelisted projects with the same CPID.
 If account IDs are used, it must be done for each
 project separately (key should be the same).
+
+---
+
+# CM's proposal
+
+* Implement a private-key (newly created solely for this functionality) signed message containing: "UserID + Timestamp" using public-key cryptography (a simple example would be openssl - open to least verbose alternatives).
+* External system (Gridcoin) broadcasts this signed message to peers within a project-specific beacon burn address. Import the burn address as a watch-only address to prevent looking back blocks, eliminating the 6 month limit.
+* Peers attempt to decrypt message with project's public key (which would be downloadable from the project server)
+  * If successful: 
+     * If past beacon (network registration transaction) exists, check timestamp & reject if identical - preventing replay attacks. If the legit user, they would need to generate a newly signed message.
+     * If timestamp new or the past beacon doesn't exist: Ownership of UserID for a specific project verified.
+  * If unsuccessful: Reject ownership of UserID.
+
+It's more difficult for an attacker to claim external system rewards if they aren't able to just include an address in their profile & they need to run a wallet per UserID they claim. Offsets the risk of account compromise on a large scale for the purpose of claiming rewards (concern raised within the workshop).
+
+If a project wishes to cut off external systems from rewarding their users, they can simply change or remove the public key.
+
+An upside of using UserID over CPID is that user rewards wouldn't be interrupted by a CPID change (either accidental or malicious). A disadvantage of UserID is that we'd need to advertise a beacon for each individual project.
+
+Another disadvantage is that the user would need to manually go to the project profile, generate the message, paste in the conf (or within the client) then broadcast the beacons. We could investigate implementation of OAuth2 within BOINC to enable approving the Gridcoin access to an user's profile (for generating & extracting this message) to reduce the manual steps required by users.
+
+If a beacon is ever stolen, or a hacker breaks into their account and registers a new beacon using their private message, the user just needs to log back in (change the password obviously), generate a new message and advertise a new beacon. No more need for a centralized entity responsible for maintaining the list of beacons (no Rob master key for beacon deletion).
+
+
+
