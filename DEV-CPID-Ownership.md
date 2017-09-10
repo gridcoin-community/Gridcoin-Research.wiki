@@ -187,7 +187,7 @@ project separately (key should be the same).
 
 # CM's proposal
 
-* Implement a private-key (newly created solely for this functionality) signed message containing: "UserID + Timestamp" using public-key cryptography (a simple example would be openssl - open to least verbose alternatives).
+* Retrieve a private-key signed message from each individual BOINC project containing: "UserID + Timestamp" using public-key cryptography (a simple example would be openssl - open to least verbose alternatives). Would need to introduce this functionality within the profile of a project server.
 * External system (Gridcoin) broadcasts this signed message to peers within a project-specific beacon burn address. Import the burn address as a watch-only address to prevent looking back blocks, eliminating the 6 month limit.
 * Peers attempt to decrypt message with project's public key (which would be downloadable from the project server)
   * If successful: 
