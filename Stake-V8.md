@@ -25,6 +25,12 @@ for it. Gridcoin is a PoS coin so the permission to create a next block is
 derived from the coins they own. There is also PoW, where the permission is
 derived from useless computation work the miner has to do. (Tomas is talking here about PoW as in asic mining, ... DPoR is not useless)
 
+A PoW is always useless work, it is a work done for the sole purpose of
+reserving/wasting computational resources just to prove that work was done.
+Running BOINC is not useless, the work has an actual results and benefits
+to science, it is not a PoW. We can call it BOINC or DPoR work.
+(except Bitcoin Utopia project)
+
 First a data string (called kernel) is formed from the kernel components,
 then the kernel is hashed to obtain a proof hash, and then this proof hash
 is compared to the current difficulty target. Both proof hash and target are (big)
