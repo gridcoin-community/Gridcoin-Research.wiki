@@ -264,4 +264,7 @@ https://github.com/gridcoin/Gridcoin-Research/issues/307#issuecomment-302317144
 
 ## See also
 
-Blackcoin wiki
+* Blackcoin wiki
+* timeline of events about the StakeV8:
+  * [September 1 - 9](https://steemit.com/gridcoin/@erkan/timeline-gridcoin-s-stake-v8-kernel-in-effect-since-block-1010000-since-september-1)
+  * [August 18 - September 1](https://steemit.com/gridcoin/@erkan/gridcoin-s-new-stake-v8-kernel-in-effect-at-block-1010000-in-about-7-days-info-timeline-since-aug-18)
