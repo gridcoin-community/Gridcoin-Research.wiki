@@ -132,7 +132,7 @@ This will become more clear when a working prototype is created.
 
 (TomasBrod's NN participant proposal moved to [[DEV Neural Network]])
 (TheCharlatan's Beacon proposal moved to [[DEV CPID Ownership]])
-(TomasBrod's Beacon Minting proposal moved to [[DPoR Payements]])
+(TomasBrod's Beacon Minting proposal moved to [[DPoR Payemnts]])
 
 ## Kernel Note
 
