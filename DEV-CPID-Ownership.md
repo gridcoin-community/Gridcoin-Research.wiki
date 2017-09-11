@@ -126,7 +126,8 @@ Secure Account Association proposal (TomasBrod)
 This proposal extends the
 [Dynamic Witness Participation
 proposal](/gridcoin/Gridcoin-Research/wiki/DEV-Neural-Network#dynamic-withess-participation--proposal-tomasbrod)
-to also process ownership of CPIDs.
+to also process ownership of CPIDs, but can be implemented
+independently.
 
 Users wishing to associate (boinc) project account to
 his reward key will follow this procedure:
@@ -146,7 +147,7 @@ Fields that can contain the key are:
  * custom field
 
 The association request transaction is sent to
-pre-determined burn address with appropriate 
+predetermined burn address with appropriate 
 burn amount and the following data:
 
  * Reward public key
@@ -182,6 +183,8 @@ If CPIDs are still used, this registration can be done
 for any one of whitelisted projects with the same CPID.
 If account IDs are used, it must be done for each
 project separately (key should be the same).
+
+An upside of using UserID over CPID is that user rewards wouldn't be interrupted by a CPID change (either accidental or malicious). A disadvantage of UserID is that we'd need to advertise a beacon for each individual project.
 
 ---
 
