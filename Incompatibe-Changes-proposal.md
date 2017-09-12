@@ -55,7 +55,7 @@ custom separator format. Ideal would be binary serialization, or header-less XML
 Currently research reward is calculated inaccurately and changes depending on number of
 days/blocks since the previous reward. If less than 10 blocks passed, the reward is zero and is
 not counted as a reward at all.
-Or if more than 6 months (6*30*1000 blks) passed or no previous reward was found, Newbie boost is used,
+Or if more than 6 months (6\*30\*1000 blks) passed or no previous reward was found, Newbie boost is used,
 which I won't be covering here.
 
 If less than 20 days (20000 blocks) passed, the reward is:
@@ -65,6 +65,9 @@ If less than 20 days (20000 blocks) passed, the reward is:
 If more than 20 days but less than 6 months passed, then the reward is:
 
      AccrualAge * MagnitudeUnit * (PreviousMagnitude + CurrentMagnitude + LifetimeAvgMagnitude) / 3 coins.
+
+If more than 6 months, things get complicated and you will get much less reward.
+Most of the time only sightly above 1 GRC.
 
 Where AccrualAge is number of days since last reward, PreviousMagnitude is magnitude at the
 time of last reward, LifetimeAvgMagnitude is supposed to be average magnitude of the
