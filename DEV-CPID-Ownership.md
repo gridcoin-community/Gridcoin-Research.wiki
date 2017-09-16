@@ -188,18 +188,18 @@ An upside of using UserID over CPID is that user rewards wouldn't be interrupted
 
 ---
 
-# CM's proposal
+## CM's proposal
 
-## Transparency/Background
+### Transparency/Background
 
 * [Original 'project-rain' cryptocurrency field issue](https://github.com/BOINC/boinc/issues/1998): The PR was rejected in accordance with the PMC's policies against the explicit inclusion of (and reference to) virtual currency related code within the core BOINC repo (still possible on an individual project basis).
 * [Single user-data field](https://github.com/BOINC/boinc/issues/2087): A scaled back version of 'project-rain' with no explicit reference to virtualcurrencies (implied use, not explicit intended use). Several legitimate risks to BOINC projects were identified during the 2017 workshop, such as painting a massive target on BOINC projects (externally/internally) to hackers monetarily motivated (since projects would have been storing the data being scraped by 3rd party systems).
 
-## Purpose
+### Purpose
 
 To prove within any external system that you are the owner of an UserID for an individual BOINC project, without storing external system data within the BOINC project's servers.
 
-## Proposed steps within BOINC
+### Proposed steps within BOINC
 
 * Introduce an additional openssl public/private key pair for this feature, keeping the existing keys separate and safe. Storing the public key in a scrape-able location (perhaps alongside the stats dumps).
 * Introduce a link to the user's profile, taking them to a separate php page for generating the signed message.
@@ -220,7 +220,7 @@ To prove within any external system that you are the owner of an UserID for an i
      * Downside being the requirement for an additional SQL table.
   * Output the signature and original message to the in-page output textbox. It will not store this data on the BOINC server (message is temporary).
 
-## Proposed use within external system
+### Proposed use within external system
 
 Pre-req: External system downloads the public-keys (used solely for this function, not the existing keys) from each of the involved projects.
 
@@ -236,7 +236,7 @@ Pre-req: External system downloads the public-keys (used solely for this functio
     * If unsuccessful:
        * Reject ownership of UserID.
 
-## Advantages over a [single user-data field](https://github.com/BOINC/boinc/issues/2087)
+### Advantages over a [single user-data field](https://github.com/BOINC/boinc/issues/2087)
 
 It's more difficult for an attacker to claim external system rewards if a MinRAC and Email Verification is required. Offsets the risk of account compromise on a large scale for the purpose of claiming rewards (concern raised within the workshop).
 
@@ -246,7 +246,7 @@ An upside of using UserID over CPID is that external system functionality wouldn
 
 If an UserID registration is ever stolen on an external system, or if a hacker breaks into their account and issues a new registration transaction, the user just needs to log back in (change their password), generate a new message and advertise a new beacon. No more need for a centralized entity responsible for maintaining the registered userbase (improved decentralization).
 
-## Affected code
+### Affected code
 
 * Profile: Link to new PHP page. Alternatively: propose a better link location?
 * New PHP page for this function: 
@@ -256,12 +256,12 @@ If an UserID registration is ever stolen on an external system, or if a hacker b
   * Difficult: Introducing an additional MISC option to enable this functionality at build time.
 * Additional openssl public/private key pair.
 
-## Issue changelog
+### Issue changelog
 
 * Changed the openssl function section - It was identified that I used incorrect terminology (sign/verify private key signed message, not decryption of private key encrypted data).
 * Changed advantages to be more accurate.
 
-## Thoughts?
+### Thoughts?
 
 Any suggestions/constructive-criticism would be greatly appreciated, thus far I have not begun to implement this however I don't believe it will be that difficult.
 
