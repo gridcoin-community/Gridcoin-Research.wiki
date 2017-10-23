@@ -11,7 +11,7 @@ Key Exchange
 
 In order to access our Retroshare forums and chats, you must connect your client to us via using keys provided here.
 
-### TomasBrod
+### TomasBrod
 
 ```
 CQEGAcKbxsDNBFnscAwBDACmU+EOCItC0XYAv6MUwbHJrxPT3oT5YJ/VUZOFvpyd
