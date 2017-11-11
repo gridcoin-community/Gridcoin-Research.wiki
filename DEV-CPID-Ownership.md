@@ -199,6 +199,11 @@ An upside of using UserID over CPID is that user rewards wouldn't be interrupted
 
 To prove within any external system that you are the owner of an UserID for an individual BOINC project, without storing external system data within the BOINC project's servers.
 
+### Github links
+
+* [Pull request #2134](https://github.com/BOINC/boinc/pull/2134/)
+* [BOINC Issue "Proof of UserID ownership using public key cryptography #2118"](https://github.com/BOINC/boinc/issues/2118)
+
 ### Proposed steps within BOINC
 
 * Introduce an additional openssl public/private key pair for this feature, keeping the existing keys separate and safe. Storing the public key in a scrape-able location (perhaps alongside the stats dumps).
