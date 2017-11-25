@@ -262,7 +262,7 @@ An upside of using UserID over CPID is that external system functionality wouldn
 
 If an UserID registration is ever stolen on an external system, or if a hacker breaks into their account and issues a new registration transaction, the user just needs to log back in (change their password), generate a new message and advertise a new beacon. No more need for a centralized entity responsible for maintaining the registered userbase (improved decentralization).
 
-# Affected code
+### Affected code
 
 * Profile: Link to new PHP page. Alternatively: propose a better link location?
 * 2 new PHP files:
@@ -270,7 +270,7 @@ If an UserID registration is ever stolen on an external system, or if a hacker b
   * html/user/openssl_sign_form.php
 * Additional openssl public/private key pair.
 
-# Issue changelog
+### Issue changelog
 
 * Changed the openssl function section - It was identified that I used incorrect terminology (sign/verify private key signed message, not decryption of private key encrypted data).
 * Changed advantages to be more accurate.
