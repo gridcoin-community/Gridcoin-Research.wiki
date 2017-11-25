@@ -186,6 +186,8 @@ If account IDs are used, it must be done for each
 project separately (key should be the same).
 
 An upside of using UserID over CPID is that user rewards wouldn't be interrupted by a CPID change (either accidental or malicious). A disadvantage of UserID is that we'd need to advertise a beacon for each individual project.
+Additionally this system can be easily extended to
+support projects on platforms other than boinc.
 
 Added: the keypair will be stored inside wallet, so it
 won't be lost if config file gets corrupt. In the event
