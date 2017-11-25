@@ -120,7 +120,7 @@ After 6 months have passed, a miner can also redeem the transaction output the u
 0 <Beacon signature> 1
 ```
 
-Secure Account Association proposal (TomasBrod)
+~Secure~ Gridcoin Account Association proposal (TomasBrod)
 -------------------------
 
 This proposal extends the
@@ -139,7 +139,7 @@ his reward key will follow this procedure:
 
 The key string can be added to existing field on the
 boinc account. No modification to boinc server necessary.
-Fields that can contain the key are:
+Fields that can contain the key are (any of them):
 
  * User name
  * website url
@@ -150,10 +150,11 @@ The association request transaction is sent to
 predetermined burn address with appropriate 
 burn amount and the following data:
 
- * Reward public key
- * project name
- * Account ID
- * Cross Project ID
+ * Reward public key (required)
+ * project name or ID (required)
+ * Account ID (required)
+ * Cross Project ID (optional)
+ * account name (optional)
 
 The ARTx should be included in block as any normal
 transaction.
@@ -185,6 +186,16 @@ If account IDs are used, it must be done for each
 project separately (key should be the same).
 
 An upside of using UserID over CPID is that user rewards wouldn't be interrupted by a CPID change (either accidental or malicious). A disadvantage of UserID is that we'd need to advertise a beacon for each individual project.
+
+Added: the keypair will be stored inside wallet, so it
+won't be lost if config file gets corrupt. In the event
+that user looses his wallet and somehow manages to
+recover his coins, but not the account keypair, he can
+perform another registration of the same accounts. There
+is nothing preventing re-registration (maybe a minimum
+time requirement should be added). Of course user would
+still need to paste the verification string to profile
+to prove he still owns the account.
 
 ---
 
