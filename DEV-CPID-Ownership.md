@@ -164,7 +164,15 @@ to verify that the user profile on the selected
 project really contains the expected reward key in one
 of the allowed fields. If all is in order, it then
 includes this information in the stats block
-(superblock).
+(superblock) as an AA record.
+
+The AA record needs to contain at least Account ID
+and Reward Public Key. If the idea of project-separate
+superblocks is not adopted, then project id or name
+is necessary. If it is desired to stay with CPIDs,
+a CPID should be included. For TCD proposal, current
+credits of the user should be included. And last,
+optionally, a user name can be included.
 
 Requests that are already confirmed or are too old
 must be ignored. There can be only limited number of
@@ -178,6 +186,11 @@ or voting for this Stats block.
 
 Once the registration is confirmed, the key string
 can be removed from the project page.
+
+With TheCharlatean's help, some more complicated
+transaction scripts can be used for the AR transactions
+instead of the ad-hoc boincHash format, but I will
+leave it unspecified.
 
 This proposal is agnostic to CPIDs or Account IDs.
 If CPIDs are still used, this registration can be done
