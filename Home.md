@@ -7,6 +7,8 @@ Welcome to the Gridcoin-Research **Development** wiki!
 You need more help? Visit our 
 [IRC support chatroom](https://kiwiirc.com/client/irc.freenode.net:6667/#gridcoin-help).
 
+[Delete beacon?](https://cryptocurrencytalk.com/topic/87941-beacon-deletion/)
+
 Stats and block explorer:
 [1 EU](https://gridcoinstats.eu/),
 [2 Nuad](https://www.nuad.de/),
