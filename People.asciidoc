@@ -1,4 +1,5 @@
 ### Build maintainers
-@tahvok = ARCH
-@Marix = redhat derivatives
-@caraka = debian derivatives
+
+* @tahvok = ARCH
+* @Marix = redhat derivatives
+* @caraka = debian derivatives
