@@ -12,7 +12,8 @@ You need more help? Visit our
 Stats and block explorer:
 [1 EU](https://gridcoinstats.eu/),
 [2 Nuad](https://www.nuad.de/),
-[3 Asia](http://explorer.gridcoin.asia/).
+[3 Network](https://gridcoin.network).
+[4 Neuralminer](https://grcexplorer.neuralminer.io)
 
 Groups:
 [SteemIT](https://steemit.com/trending/gridcoin),
