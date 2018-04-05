@@ -5,7 +5,7 @@ Welcome to the Gridcoin-Research **Development** wiki!
 [dir](http://download.gridcoin.us/download/downloadstake/) and [user oriented wiki](http://wiki.gridcoin.us/Main_Page).
 
 Do you need more help? Visit our 
-[IRC support chatroom](https://kiwiirc.com/client/irc.freenode.net:6667/#gridcoin-help).
+[IRC support chatroom](https://kiwiirc.com/client/irc.freenode.net:6667/#gridcoin-help) and [Discord](https://discord.me/gridcoin).
 
 [Delete beacon?](https://cryptocurrencytalk.com/topic/87941-beacon-deletion/)
 
