@@ -33,4 +33,4 @@ Do you need more help? Visit our
 3) [Reddit](https://reddit.com/r/gridcoin)
 4) [Crypto Currency Talk Fourms](https://cryptocurrencytalk.com/forum/464-gridcoin-grc/)
 
-See a more extensive list in the communities tab on [our main site](https://gridcoin.us/)
+For a more extensive list, click [here](https://itsmyurls.com/gridcoin)
