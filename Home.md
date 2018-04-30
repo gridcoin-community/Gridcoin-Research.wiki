@@ -9,6 +9,7 @@ Look at our [Developer's Read-Me](../blob/master/README.md) for information on t
 
 For longer term and or developments in the idea phase, view our [Gridcoin Task Repository](https://github.com/gridcoin-community/Gridcoin-Tasks/issues)
 ## Important Wiki Pages
+* [Whitepaper](https://github.com/gridcoin/Gridcoin-Research/wiki/Whitepaper)
 * [Block Checking](https://github.com/gridcoin/Gridcoin-Research/wiki/Block-Checking)
 * [Copiling the Neural Network](https://github.com/gridcoin/Gridcoin-Research/wiki/How-to-Compile-the-VB.NET-(Neural-Network)-Code-on-Windows-10)
 * [On the go refactoring](https://github.com/gridcoin/Gridcoin-Research/wiki/On-the-go-refactoring)
