@@ -1,4 +1,4 @@
-## GRIDCOIN WHITE PAPER: The Computation Power of a Blockchain Driving Science & Data Analysis
+## GRIDCOIN WHITE PAPER:The Computation Power of a Blockchain Driving Science & Data Analysis  
 Version 1.0.0
 
 ## Mission
@@ -9,7 +9,9 @@ Gridcoin is an open-source blockchain that mints and distributes cryptocurrency 
 
 ## Idle Processing Potential
 Gridcoin defines Idle Processing Potential (IPP) as the processing power of a computing device multiplied by the proportion of unused processing over time. Any object that houses a processor is potentially part of this network. This includes not only computers, but also everyday objects such as phones, gaming systems, cars, toys, and smart appliances. IPP represents an enormous resource which will continue to grow as processors and embedded devices become an increasingly pervasive part of modern life. Gridcoin taps into this significant potential from both legacy and developing systems by encouraging the contribution of IPP to approved distributed computing platforms.
+
 ![enter image description here](https://lh3.googleusercontent.com/DtOzOYJkuxpob_1L1C7DWpx5LGrtP3hoqeTENeSRegC0sByc0mzv76FPRBkZJupJvPNbpNzLRj_m)
+
 **How much Idle Processing Potential is there?**
 > An iPhone 6 is capable of running 7 gigaFLOPS. If we assume all 2.5
 > billion smartphones in circulation operate at this level, smartphones
@@ -31,57 +33,63 @@ Distributed computing platforms are larger entities approved by the Gridcoin net
 The Berkeley Open Infrastructure for Network Computing (BOINC) is an open-source distributed computing infrastructure which provides anyone with data the opportunity to process that data for near zero cost by utilizing a global volunteer-based distributed computing network. To date, BOINC has been the driving force behind numerous computationally intensive research programs, such as pulsar identification,[^5] the creation of patient specific cancer treatments, [^6]the simulation of candidate molecules for next-generation solar panels,[^7] along with many others. While BOINC has been used primarily for science and mathematics, it can host data from any open or commercial field so long as the data can be formatted for BOINC’s processes. Examples of projects include tasks on engineering, cryptography, rendering, weather and climate prediction, as well as social, market, and resource analytics. Enigma@home,[^8] for example, works to break remaining WWII messages encrypted by an Enigma machine.
 
 **BOINC Projects**
->GRC can only be minted for crunching projects that are
->on the Gridcoin whitelist. Whitelisted projects are
->italicized below, list accurate as of 3 March 2018.
->**Biology & Medicine:**
->DrugDiscovery@Home
->*GPUGrid.net*
->RNA World
->*Rosetta@home*
->*TN-Grid*
->**Cognitive Science & AI:**
->MindModeling@home
->**Distributed Sensing:**
->Quake Catcher Network
->Radioactive@Home
->**Earth Science:**
->Climateprediction.net
->**Physical Science:**
->Acoustics@home
->*Asteroids@home*
->*Cosmology@Home*
->*Einstein@home*
->Leiden Classical
->*LHC@home*
->*Milkyway@home*
->*SETI@home*
->SourceFinder
->*theSkyNet POGS*
->*Universe@home*
->*VGTU project@Home*
->**Mathematics:**
->*Amicable Numbers*
->*Collatz Conjecture*
->**Math/Computing/Games:**
->*Enigma@Home*
->Gerasim@Home
->Moo! Wrapper
->*NFS@home*
->*NumberFields@home*
->ODLK
->*ODLK1*
->primaboinca
->*PrimeGrid*
->SAT@home
->*SRBase*
->*SZTAKI Desktop Grid*
->**Multiple Applications:**
->CAS@home
->*Citizen Science Grid*
->*World Community Grid*
->*YAFU*
->*Yoyo@home*
+>GRC can only be minted for crunching projects that are on the Gridcoin whitelist. Whitelisted projects are italicized below, list accurate as of 3 March 2018.  
+>  
+>**Biology & Medicine:**  
+>DrugDiscovery@Home  
+>*GPUGrid.net*  
+>RNA World  
+>*Rosetta@home*  
+>*TN-Grid*   
+>  
+>**Cognitive Science & AI:**  
+>MindModeling@home  
+>  
+>**Distributed Sensing:**  
+>Quake Catcher Network  
+>Radioactive@Home  
+>  
+>**Earth Science:**  
+>Climateprediction.net  
+>  
+>**Physical Science:**  
+>Acoustics@home  
+>*Asteroids@home*  
+>*Cosmology@Home*  
+>*Einstein@home*  
+>Leiden Classical  
+>*LHC@home*  
+>*Milkyway@home*  
+>*SETI@home*  
+>SourceFinder  
+>*theSkyNet POGS*  
+>*Universe@home*  
+>*VGTU project@Home*  
+>  
+>**Mathematics:**  
+>*Amicable Numbers*  
+>*Collatz Conjecture*  
+>  
+>**Math/Computing/Games:**  
+>*Enigma@Home*  
+>Gerasim@Home  
+>Moo! Wrapper  
+>*NFS@home*  
+>*NumberFields@home*  
+>ODLK  
+>*ODLK1*  
+>primaboinca  
+>*PrimeGrid*  
+>SAT@home  
+>*SRBase*  
+>*SZTAKI Desktop Grid*  
+>  
+>**Multiple Applications:**  
+>CAS@home  
+>*Citizen Science Grid*  
+>*World Community Grid*  
+>*YAFU*  
+>*Yoyo@home*  
 
 ### Operation
 BOINC consists of two main components: a project server system and client software. The project server, hosted individually by each BOINC project, stores and distributes project data to the client software running on volunteers’ host computers. Once the host completes the data crunching task, known as a work unit, it returns the results to the project server. Upon verification of the validity and honesty of the completed work unit, a reward in the form of BOINC credits is distributed to the host which completed the task. Credits serve primarily as a proof of participation tool in BOINC’s larger gamification system. Outside of BOINC, Gridcoin uses a participant’s earned BOINC credits to calculate their relative GRC reward.
@@ -127,6 +135,7 @@ Gridcoin is ready to receive proposals. Interested parties can reach the develop
 
 ## Participants
 Gridcoin participants are individuals or entities who are active in the Gridcoin ecosystem. There are currently two types of participants.
+
 ![enter image description here](https://lh3.googleusercontent.com/cc3MGPDEglRzdQ1bbZwcS_C83CBVSwnTHWKHsCUmTV__u_E5TBKzOMXf9aIoNoQIZS8NclI240Y2)
 
 ### Crunchers
@@ -221,10 +230,10 @@ Decentralization solves the single point of failure problem, allows for diversit
 The Gridcoin network is comprised of blockchain purists, enthusiasts, and coders; established scientific, commercial, or institutional researchers; Ph.D candidates and undergraduates; as well as citizen scientists, data analysts, makers, tinkerers, artists, entrepreneurs, and individuals and groups of all backgrounds. Every participant and developer seeks to advance science, research, and data analytics through blockchain technology, incentive mechanisms, value systems, or by participating in a distributed computing network. 
 
 ### The Gridcoin Foundation
-When the Gridcoin protocol switched from proof-of-work to proof-of-stake, there was a set number of GRC which were not claimed during the fork. This GRC was reserved in a wallet designated for development funding. In July of 2017, a reimbursement process was proposed and passed for approved developer contributions.[^21]
+When the Gridcoin protocol switched from proof-of-work to proof-of-stake, there was a set number of GRC which were not claimed during the fork. This GRC was reserved in a wallet designated for development funding. In July of 2017, a reimbursement process was proposed and passed for approved developer contributions.
 
 ### Development
-Gridcoin prioritizes inclusive open-source development that focuses on community involvement and inclusion. While there are a number of core developers who have proven commitment to the project over time, there is no concrete development team behind Gridcoin. Anyone is welcome to propose improvements and changes through the Gridcoin GitHub repositories, and if the changes are approved, they are welcome to seek reimbursement from the Gridcoin Foundation.
+Gridcoin prioritizes inclusive open-source development that focuses on community involvement and inclusion. While there are a number of core developers who have proven commitment to the project over time, there is no concrete development team behind Gridcoin. Anyone is welcome to propose improvements and changes through the Gridcoin GitHub repositories, and if the changes are approved, they are welcome to seek reimbursement from the Gridcoin Foundation.[^21]
 
 **Paid Development**
 
@@ -241,47 +250,46 @@ Gridcoin prioritizes inclusive open-source development that focuses on community
 > https://itsmyurls.com/gridcoin.
 
 ### Website and Wallet Software
-
-Website and Wallets
+Website and Wallets  
 https://gridcoin.us
 
 ### Development Repositories
-Gridcoin Research Client
-https://github.com/gridcoin/Gridcoin-Research
-Gridcoin Research Community, for non-wallet based projects
+Gridcoin Research Client  
+https://github.com/gridcoin/Gridcoin-Research  
+Gridcoin Research Community, for non-wallet based projects  
 https://github.com/gridcoin-community
 
 ### Block Explorers
-Gridcoinexplorer
-https://grcexplorer.neuralminer.io
-Gridcoin.Network
-https://gridcoin.network
-Gridcoinstats
-https://gridcoinstats.eu
+Gridcoinexplorer  
+https://grcexplorer.neuralminer.io  
+Gridcoin.Network  
+https://gridcoin.network  
+Gridcoinstats  
+https://gridcoinstats.eu  
 
 ### Social Media
-Discord
-https://discord.me/page/gridcoin
-Facebook
-https://www.facebook.com/gridcoins
-Medium
-https://medium.com/@gridcoinnetwork
-Reddit
-https://www.reddit.com/r/gridcoin
-Steemit
-https://steemit.com/created/gridcoin
-Telegram
-https://t.me/gridcoin
-Tumblr
-https://gridcoin.tumblr.com
-Twitter
-https://twitter.com/GridcoinNetwork
+Discord  
+https://discord.me/page/gridcoin  
+Facebook  
+https://www.facebook.com/gridcoins  
+Medium  
+https://medium.com/@gridcoinnetwork  
+Reddit  
+https://www.reddit.com/r/gridcoin  
+Steemit  
+https://steemit.com/created/gridcoin  
+Telegram  
+https://t.me/gridcoin  
+Tumblr  
+https://gridcoin.tumblr.com  
+Twitter  
+https://twitter.com/GridcoinNetwork  
 
 ### Other Resources
-Gridcoin.io
-https://gridcoin.io
- Wiki
-http://wiki.gridcoin.us/Main_Page
+Gridcoin.io  
+https://gridcoin.io  
+ Wiki  
+http://wiki.gridcoin.us/Main_Page  
 
 [^1]:https://boinc.berkeley.edu
 [^2]:https://worldcommunitygrid.org
@@ -301,6 +309,6 @@ http://wiki.gridcoin.us/Main_Page
 [^16]:https://opensource.org/licenses/MIT
 [^17]:http://www.unesco.org/new/en/communication-and-information/access-to-knowledge/open-educational-resources
 [^18]:https://www.worldcommunitygrid.org
-[^19]:https://boinc.multi-pool.info/latinsquares 
-[^20]:Johnson, Norman L. “Diversity in Decentralized Systems: Enabling Self-Organizing Solutions.” Theoretical Division, Los Alamos National Laboratory, for University of California Los Angeles 1999 Conference “Decentralization Two”.
-[^21]:https://gridcoinstats.eu/poll/developer_reimbursement_6_month_package
+[^19]:https://boinc.multi-pool.info/latinsquares
+[^20]:http://citeseerx.ist.psu.edu/viewdoc/summary?doi=10.1.1.80.1110
+[^21]:https://gridcoinstats.eu
