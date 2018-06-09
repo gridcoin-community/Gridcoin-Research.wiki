@@ -13,5 +13,9 @@ We will eventually hit roadblocks where the code has diverged too much for a sim
 Here is an example where `sync.cpp` and `sync.h` along with the dependencies were brought up to date with the current (at the time) Bitcoin tree.
 
 Before:
+[[sync_before.png]]
 
+After:
+[[sync_after.png]]
 
+This upstream sync slightly untangles the tree and allows us to progress further.
