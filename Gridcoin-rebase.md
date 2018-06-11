@@ -5,6 +5,12 @@ Since there are so many changes beyond the areas changed by Gridcoin we should t
 
 To keep track of remaining work there is a [graphviz dependency file](https://github.com/gridcoin-community/Gridcoin-Research/blob/backport/doc/bitcoin_dependencies.dot) showing all the remaining dependencies in the Bitcoin source tree. We should pick nodes with few dependencies, prioritizing code we do not have or have done very small modifications to. For each successful merge, the dependency tree is purged of the updated files and the tree shrinks.
 
+The procedure for the simple parts is as follows:
+1. Copy a subset of the Bitcoin source
+2. Make necessary changes to compile
+3. Remove all entries going to or from that node in the [graphviz dependency file](https://github.com/gridcoin-community/Gridcoin-Research/blob/backport/doc/bitcoin_dependencies.dot)
+4. Repeat
+
 We will eventually hit roadblocks where the code has diverged too much for a simple copy. These are the critical points and we should try to avoid modifying the upstream code where possible. One example of this is in the RPC handling where we have both added new and changed existing RPC calls to fit our needs. With newer Bitcoin code we have the option to inject new commands into the RPC handling table and to overwrite existing ones where we need it. This allows us to isolate our changes without disturbing the original code.
 
 
