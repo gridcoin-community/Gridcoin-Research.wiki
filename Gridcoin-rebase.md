@@ -9,6 +9,7 @@ The procedure for the simple parts is as follows:
 1. Copy a subset of the Bitcoin source
 2. Make necessary changes to compile
 3. Remove all entries going to or from that node in the [graphviz dependency file](https://github.com/gridcoin-community/Gridcoin-Research/blob/backport/doc/bitcoin_dependencies.dot)
+4. Commit changes along with the graphviz file mentioning from which Bitcoin hash the code was taken along with a summary
 4. Repeat
 
 We will eventually hit roadblocks where the code has diverged too much for a simple copy. These are the critical points and we should try to avoid modifying the upstream code where possible. One example of this is in the RPC handling where we have both added new and changed existing RPC calls to fit our needs. With newer Bitcoin code we have the option to inject new commands into the RPC handling table and to overwrite existing ones where we need it. This allows us to isolate our changes without disturbing the original code.
