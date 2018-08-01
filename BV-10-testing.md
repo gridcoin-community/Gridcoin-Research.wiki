@@ -1,4 +1,4 @@
-try to send the 'protocol;test' contract signed by project master key
+~try to send the 'protocol;test' contract signed by project master key~
 
 ~Wait for changes to be merged and stuff.~
 
