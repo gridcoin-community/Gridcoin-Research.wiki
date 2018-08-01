@@ -20,9 +20,9 @@ issues.
 do NOT send 'protocol;blockreward1' contract yet
 (try how it behaves when such contract would expire)
 
-Set '-startv10=1' on select high balance wallets and try to stake with them.
+~Set '-startv10=1' on select high balance wallets and try to stake with them.~
 
-should start the bv10 fork
+~should start the bv10 fork~
 
 wait for at least 30 version 10 blocks to be staked
 
