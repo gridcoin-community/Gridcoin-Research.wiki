@@ -2,15 +2,15 @@ try to send the 'protocol;test' contract signed by project master key
 
 ~Wait for changes to be merged and stuff.~
 
-can stake (and the staked block does not disappear)
+~can stake (and the staked block does not disappear)~
 
-is possible to sync from snapshot
+~is possible to sync from snapshot~
 
-verify there are no big forks
+~verify there are no big forks~
 
 (skip this) initiate CBR while the network is still not updated
 
-wait for network to update (min 80%)
+~wait for network to update (min 80%)~
 
 Note  that 3.7.15.1 is incomplete. It has bv10, but does not have some new
 protocol rules (mintLimiter, iVerificationPhase). These are not under the
