@@ -30,7 +30,7 @@ do NOT send 'protocol;blockreward1' contract yet
 
 ~examine getblockstats / exportstats~
 
-send the 'protocol;blockreward1' contract signed by project master key
+~send the 'protocol;blockreward1' contract signed by project master key~
 
 wait some blocks and observe whether the stake interest is correct
 
