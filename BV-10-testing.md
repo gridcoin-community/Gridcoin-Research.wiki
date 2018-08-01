@@ -1,6 +1,6 @@
 try to send the 'protocol;test' contract signed by project master key
 
-Wait for changes to be merged and stuff.
+~Wait for changes to be merged and stuff.~
 
 can stake (and the staked block does not disappear)
 
