@@ -24,15 +24,15 @@ do NOT send 'protocol;blockreward1' contract yet
 
 ~should start the bv10 fork~
 
-wait for at least 30 version 10 blocks to be staked
+~wait for at least 30 version 10 blocks to be staked~
 
-check hashes in testnet channel
+~check hashes in testnet channel~
 
-examine getblockstats / exportstats
+~examine getblockstats / exportstats~
 
 send the 'protocol;blockreward1' contract signed by project master key
 
-wait some blocks and observe wheter the stake interest is correct
+wait some blocks and observe whether the stake interest is correct
 
 check hashes
 see how difficulty evolved
