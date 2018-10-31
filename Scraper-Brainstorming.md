@@ -1,5 +1,20 @@
 This is a link depository and discussion highlights for Scraper development.
 
+todo sections
+
+* overal goal
+* who pulls
+* via which channel data is shared
+  * ipfs
+  * hashed objects
+  * https
+* what data is shared
+  * raw files
+  * filtered files
+  * finished contract
+* what is checked at client side
+  * majority among scrapers
+
 The short term solution suggestion would be to have three or more independent scrapers pull the stats files and then filter and package the files (reducing the size by more than 99%), then hash/sign them and distribute to the nodes using the existing hashed object distribution mechanism in the code.
 
 The nodes NN code can then do cross compares of the files and then follow the normal SB process for the time being. Essentially we would be replacing the "pull" functionality of the nodes with pushing signed files to the nodes...
