@@ -54,3 +54,16 @@ Personally I think we should choose one of two paths; contracts from one or a fe
 With file-per-project could later implement fetching data directly on some projects.
 
 If we share the raw files, wouldn't it break project agreement? GDPR and shit.
+
+Have few independent scrappers pull the data, filter it and share it to network. Nodes then cross check the shared data from different scrappers and put it into superblocks. We should minimize areas affected while allowing extensibility and stepwise implementation of future improvements.
+
+Let's do the independent scrapers, filter and share to the network as stage 1, and then plan further stages.
+The multiple scraper idea is not the most efficient by a long shot, but it is doable in the short term and solves a bunch of problems that will hold us for quite awhile, giving us time and space to develop a more efficient permanent solution...
+
+We should ask Ifoggz to give an opinion on whether we should retrofit stage 1 on the old code, or just bite the bullet and get the C++ rewrite up to speed... Using the older code is a lower lift unless he has gotten all of the quorum stuff recoded, because with the old code, you are really only replacing the "front-end" of the process... Counter to that though, we are going to have to bite the bullet and get this over to C++, and we can't keep kicking the can down the road... 
+
+I definitely think we should put a hash file extension in for BOINC. This will be helpful in the future I think... Ravon's PR was accepted, so boinc has positive attitude towards this. 
+
+The absolute fastest way to do stage 1 is with a hybrid of old and new code. We maintain the current output of the scraper file format invariant, with the exception of wrapping them in a container file and then encrypting and signing the container file. We replace the current front-end (file download part) of the existing NN with a wallet message based storage on the C++ side, with a call(back) to the NN code to continue the process as usual after the files are unpacked and validated. (The C++ code would be responsible for saving the received object via the existing object broadcast protocol from all scrapers, and then unpacking the signed container files from each scraper and cross-comparing the hashes of the files inside. If all passes the files are deemed as true to the original BOINC stats sites and then passed over to the existing NN code on the .net side for processing.)
+
+To use the existing wallet mechanism for sharing objects, we will need to have a running wallet on each scraper node. Rather than having the scraper independent, should we integrate it into the wallet process and have it run as a separate thread? I do not think it matters whether it will run separate or integrated. Yes, it would need running wallet to submit. Working with multiple processes is much les portable to windows , because the interprocess signaling is totally different. [This][ScraperProxy] is ideal to stuff into a separate worker thread. And it will allow us to use a lock to protect the atomicity of processing if we want.
