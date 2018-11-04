@@ -20,7 +20,8 @@ todo sections
 * [Ifoggz's C++ scraper][ScraperProxy]
 * [3ullShars's Core.NET NN port][NetCoreNN]
 * [Current Visual Basic NN][VBNetNN]
-* [Integrated Scraper](https://github.com/jamescowens/Gridcoin-Research/commits/integrated_scraper)
+* [WIP Integrated Scraper](https://github.com/jamescowens/Gridcoin-Research/commits/integrated_scraper)
+* [WIP Hashed Object Sharing](https://github.com/tomasbrod/Gridcoin-Wallet/tree/chk)
 
 [ScraperProxy]: https://github.com/gridcoin-community/ScraperProxy
 [NetCoreNN]: https://github.com/3ullShark/Gridcoin-Research/tree/dotnetcore
