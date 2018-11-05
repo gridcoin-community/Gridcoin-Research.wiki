@@ -27,7 +27,9 @@ todo sections
 [NetCoreNN]: https://github.com/3ullShark/Gridcoin-Research/tree/dotnetcore
 [VBNetNN]: https://github.com/gridcoin-community/Gridcoin-Research/tree/master/contrib/Installer/boinc/boinc
 
-## Chat Dump
+(dummy)
+
+## Chat Dump
 
 The short term solution suggestion would be to have three or more independent scrapers pull the stats files and then filter and package the files (reducing the size by more than 99%), then hash/sign them and distribute to the nodes using the existing hashed object distribution mechanism in the code.
 
