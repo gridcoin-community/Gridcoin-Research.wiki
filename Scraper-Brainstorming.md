@@ -29,6 +29,35 @@ todo sections
 
 (dummy)
 
+## Data Propagation
+
+Current network protocol allows forwarding of hashed object to other peers. It is essentially flooding the network, but with inventory management to avoid wasting bandwidth. This subprotocol is used for propagating unconfirmed transactions and we want to re-use it for propagating the scraped stat files. There is 32 MiB size limit on protocol messages. To remain future proof, we must split the stats files to parts.
+
+There will be a Index object holding references to Part objects. The index object will contain (at least):
+
+* Time
+* Project
+* array of Part hashes
+* scraper public key
+* signature OF everything else BY scraper key
+
+The time field is there to stop forwarding expired stats. Project is self explanatory and public key identifies the scraper instance.
+
+The whole communication is initiated by Inv message containing hash of index object that we do not yet know about. We Getdata the index object. Once we receive the index object, we check it, and if it is valid and wanted, we Getdata the Parts from a Peer that sent us the Index. We do NOT send Inv about the index yet. If we get further Inv about the Index, we queue Getdata of the parts to sender of the Inv. The inventory management will not actually send those getdata requests if such request is already pending. Once we receive all the Parts, only then we send out Inv advertisement about it (and also actually process the complete stat file). Inv advertising is not done for Parts at all.
+
+C++ structures needed:
+
+* A objects holding info about the file we have or are downloading
+* map from index hash to scraper Index, so we can process Inv messages
+* map from part hash to scraper Index, so we can attach incoming Part in Index
+
+Rules for validating incoming Index objects at least:
+
+* the Signature is valid
+* the Pubkey is recognized
+* the Time is withing accepted interval
+* the Project is in whitelist
+
 ## Chat Dump
 
 The short term solution suggestion would be to have three or more independent scrapers pull the stats files and then filter and package the files (reducing the size by more than 99%), then hash/sign them and distribute to the nodes using the existing hashed object distribution mechanism in the code.
