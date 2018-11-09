@@ -21,7 +21,7 @@ todo sections
 * [3ullShars's Core.NET NN port][NetCoreNN]
 * [Current Visual Basic NN][VBNetNN]
 * [WIP Integrated Scraper](https://github.com/jamescowens/Gridcoin-Research/commits/integrated_scraper)
-* [WIP Hashed Object Sharing](https://github.com/tomasbrod/Gridcoin-Wallet/tree/chk)
+* [WIP Hashed Object Sharing](https://github.com/tomasbrod/Gridcoin-Wallet/commits/chk)
 
 [ScraperProxy]: https://github.com/gridcoin-community/ScraperProxy
 [NetCoreNN]: https://github.com/3ullShark/Gridcoin-Research/tree/dotnetcore
