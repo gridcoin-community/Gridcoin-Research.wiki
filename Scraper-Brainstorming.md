@@ -45,6 +45,10 @@ The time field is there to stop forwarding expired stats. Project is self explan
 
 The whole communication is initiated by Inv message containing hash of index object that we do not yet know about. We Getdata the index object. Once we receive the index object, we check it, and if it is valid and wanted, we Getdata the Parts from a Peer that sent us the Index. We do NOT send Inv about the index yet. If we get further Inv about the Index, we queue Getdata of the parts to sender of the Inv. The inventory management will not actually send those getdata requests if such request is already pending. Once we receive all the Parts, only then we send out Inv advertisement about it (and also actually process the complete stat file). Inv advertising is not done for Parts at all.
 
+Should Inv about present data files be sent to newly connected nodes? Probably. We need to find a good spot for this in the code.
+
+Should the scraped data be saved to database?
+
 C++ structures needed:
 
 * A objects holding info about the file we have or are downloading
