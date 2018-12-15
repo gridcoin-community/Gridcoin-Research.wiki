@@ -1,7 +1,8 @@
 # Reward claim
-The user can claim their rewards either from the UI or via RPC. 
+The user can claim their rewards either from the UI or via RPC. The claim itself uses the same mechanisms as claims are done today when creating a block, with the exception that a) interest must be 0, and b) the claim is not in the first transaction.
 
-# Reward minting
+# Reward minting and block creation
+
 
 # Reward validation
 
