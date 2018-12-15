@@ -1,0 +1,11 @@
+# Reward claim
+The user can claim their rewards either from the UI or via RPC. 
+
+# Reward minting
+
+# Reward validation
+
+# Tally
+Since there is no longer a 1-to-1 connection between blocks and rewards the tally loop must account for the possibility of blocks containing rewards not tied to the block staker. One option is to flag for this in `CBlockIndex` so the tally knows which blocks it can be scanned as-is and which one need to be loaded from disk. 
+
+We can assume that in the long run, many blocks will contain such transactions so the tally loop will eventually become too slow to be used in production. As such, we should probably try to phase it out so it is no longer a part of the execution path once MRC is implemented.
