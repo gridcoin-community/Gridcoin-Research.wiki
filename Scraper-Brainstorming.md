@@ -18,14 +18,11 @@ todo sections
 ## Links
 
 * [Final Scraper Technical Documentation](https://docs.google.com/document/d/15UBHdRqDAXB_uzJH_3bF9ujSCexjmU6UbFUlPBrwYKQ/edit#heading=h.tvjnhohc0in6)
-* [Ifoggz's C++ scraper][ScraperProxy]
-* [3ullShars's Core.NET NN port][NetCoreNN]
-* [Current Visual Basic NN][VBNetNN]
-* [WIP Integrated Scraper](https://github.com/jamescowens/Gridcoin-Research/commits/integrated_scraper)
-* [WIP Hashed Object Sharing](https://github.com/tomasbrod/Gridcoin-Wallet/commits/chk)
-[ScraperProxy]: https://github.com/gridcoin-community/ScraperProxy
-[NetCoreNN]: https://github.com/3ullShark/Gridcoin-Research/tree/dotnetcore
-[VBNetNN]: https://github.com/gridcoin-community/Gridcoin-Research/tree/master/contrib/Installer/boinc/boinc
+* [Ifoggz's C++ scraper prototype](https://github.com/gridcoin-community/ScraperProxy)
+* [3ullSharks's Core.NET NN port](https://github.com/3ullShark/Gridcoin-Research/tree/dotnetcore)
+* [Old Visual Basic NN as of 4.0.2.0 (final version)](https://github.com/gridcoin-community/Gridcoin-Research/tree/4.0.2.0/contrib/Installer/boinc/boinc)
+* [Native C++ Integrated Scraper development branch](https://github.com/jamescowens/Gridcoin-Research/commits/integrated_scraper)
+* [Hashed Object Sharing portion of Native C++ Integrated Scraper](https://github.com/tomasbrod/Gridcoin-Wallet/commits/chk)
 
 (dummy)
 
