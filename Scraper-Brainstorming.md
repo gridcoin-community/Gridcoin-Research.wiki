@@ -17,12 +17,12 @@ todo sections
 
 ## Links
 
+* [Final Scraper Technical Documentation](https://docs.google.com/document/d/15UBHdRqDAXB_uzJH_3bF9ujSCexjmU6UbFUlPBrwYKQ/edit#heading=h.tvjnhohc0in6)
 * [Ifoggz's C++ scraper][ScraperProxy]
 * [3ullShars's Core.NET NN port][NetCoreNN]
 * [Current Visual Basic NN][VBNetNN]
 * [WIP Integrated Scraper](https://github.com/jamescowens/Gridcoin-Research/commits/integrated_scraper)
 * [WIP Hashed Object Sharing](https://github.com/tomasbrod/Gridcoin-Wallet/commits/chk)
-
 [ScraperProxy]: https://github.com/gridcoin-community/ScraperProxy
 [NetCoreNN]: https://github.com/3ullShark/Gridcoin-Research/tree/dotnetcore
 [VBNetNN]: https://github.com/gridcoin-community/Gridcoin-Research/tree/master/contrib/Installer/boinc/boinc
