@@ -11,7 +11,7 @@ For longer term and or developments in the idea phase, view our [Gridcoin Task R
 ## Important Wiki Pages
 * [Whitepaper](https://github.com/gridcoin/Gridcoin-Research/wiki/Whitepaper)
 * [Block Checking](https://github.com/gridcoin/Gridcoin-Research/wiki/Block-Checking)
-* [Copiling the Neural Network](https://github.com/gridcoin/Gridcoin-Research/wiki/How-to-Compile-the-VB.NET-(Neural-Network)-Code-on-Windows-10)
+* [Compiling the Neural Network](https://github.com/gridcoin/Gridcoin-Research/wiki/How-to-Compile-the-VB.NET-(Neural-Network)-Code-on-Windows-10)
 * [On the go refactoring](https://github.com/gridcoin/Gridcoin-Research/wiki/On-the-go-refactoring)
 * [Stake V8](https://github.com/gridcoin/Gridcoin-Research/wiki/Stake-V8)
 
