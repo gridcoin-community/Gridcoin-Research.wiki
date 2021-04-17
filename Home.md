@@ -1,19 +1,16 @@
 # Welcome to the Gridcoin-Research Development Wiki!
 
-Vist our [official website](http://gridcoin.us/) with 
-[downloads](https://gridcoin.us/#Downloads), tutorials, 
-[windows installer](http://download.gridcoin.us/download/downloadstake/GridcoinResearch.msi),
-[dir](http://download.gridcoin.us/download/downloadstake/) and [user oriented wiki](http://wiki.gridcoin.us/Main_Page).
+Visit the [official website](http://gridcoin.us/) for 
+[downloads](https://gridcoin.us/#Downloads), tutorials and [the user oriented wiki](http://wiki.gridcoin.us/Main_Page).
 
 Look at our [Developer's Read-Me](../blob/master/README.md) for information on the developing process.
 
 For longer term and or developments in the idea phase, view our [Gridcoin Task Repository](https://github.com/gridcoin-community/Gridcoin-Tasks/issues)
 ## Important Wiki Pages
-* [Whitepaper](https://github.com/gridcoin/Gridcoin-Research/wiki/Whitepaper)
-* [Block Checking](https://github.com/gridcoin/Gridcoin-Research/wiki/Block-Checking)
-* [Compiling the Neural Network](https://github.com/gridcoin/Gridcoin-Research/wiki/How-to-Compile-the-VB.NET-(Neural-Network)-Code-on-Windows-10)
-* [On the go refactoring](https://github.com/gridcoin/Gridcoin-Research/wiki/On-the-go-refactoring)
-* [Stake V8](https://github.com/gridcoin/Gridcoin-Research/wiki/Stake-V8)
+* [Whitepaper](https://github.com/gridcoin-community/Gridcoin-Research/wiki/Whitepaper)
+* [Block Checking](https://github.com/gridcoin-community/Gridcoin-Research/wiki/Block-Checking)
+* [On the go refactoring](https://github.com/gridcoin-community/Gridcoin-Research/wiki/On-the-go-refactoring)
+* [Stake V8](https://github.com/gridcoin-community/Gridcoin-Research/wiki/Stake-V8)
 
 See the full list of other pages on the right: -->
 ## Help
@@ -24,9 +21,8 @@ Do you need more help? Visit our
 
 ## Stats and Block Explorer:
 1) [Gridcoinstats](https://gridcoinstats.eu/)
-2) [Nuad](https://nuad.de/)
+2) [Gridcoin Switzerland](https://gridcoin.ch/block)
 3) [Network](https://gridcoin.network)
-4) [Neuralminer](https://grcexplorer.neuralminer.io)
 
 ## Groups:
 1) [Steem](https://steemit.com/trending/gridcoin)
