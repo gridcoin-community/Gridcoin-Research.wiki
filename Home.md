@@ -1,7 +1,7 @@
 # Welcome to the Gridcoin-Research Development Wiki!
 
-Visit the [official website](https://linkify.me/E8b4v6Y) for 
-[downloads](https://linkify.me/BJ114jL), tutorials and [the user oriented wiki](http://wiki.gridcoin.us/Main_Page).
+Visit the [official website](http://gridcoin.us/) for 
+[downloads](https://gridcoin.us/#Downloads), tutorials and [the user oriented wiki](http://wiki.gridcoin.us/Main_Page).
 
 Look at our [Developer's Read-Me](../blob/master/README.md) for information on the developing process.
 
