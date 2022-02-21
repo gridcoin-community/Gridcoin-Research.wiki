@@ -40,19 +40,6 @@ It also has a `clear` function.
 
 **Rationale:** Slightly increased readability. 
 
-# BOOST_FOREACH #
-Before [range-based for loops](http://en.cppreference.com/w/cpp/language/range-for) in C++11 developers had to resort to [BOOST_FOREACH](http://www.boost.org/doc/libs/1_64_0/doc/html/foreach.html) to iterate over something iterable without having to construct their iterator pairs and extract the value. This is now in the C++ standard.
-
-**Change**
-```
-- BOOST_FOREACH(unsigned char c, str)
-+ for(unsigned char c : str)
-```
-
-**Rationale:** Increased readability and decreased build times due to removal of an expensive boost header.
-
-**Note:** In order to do reverse iteration a reversion adapter has to be used.
-
 # Long iterator constructs #
 C++11 introduced the [auto keyword](http://en.cppreference.com/w/cpp/language/auto) which automatically deduces a variable type so long constructs can be avoided.
 
